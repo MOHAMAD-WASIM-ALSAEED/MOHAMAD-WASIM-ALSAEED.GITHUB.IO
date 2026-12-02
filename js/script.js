@@ -477,6 +477,7 @@ $('#year').textContent = new Date().getFullYear();
 		{ group: 'Navigate', label: 'Expertise', icon: icon('i-code'), run: go('#skills') },
 		{ group: 'Navigate', label: 'Selected work', icon: icon('i-star'), run: go('#work') },
 		{ group: 'Navigate', label: 'Experience', icon: icon('i-brief'), run: go('#experience') },
+		{ group: 'Navigate', label: 'Honors & awards', icon: icon('i-award'), run: go('#awards') },
 		{ group: 'Navigate', label: 'Contact', icon: icon('i-chat'), run: go('#contact') },
 		{ group: 'Actions', label: 'Copy email address', icon: icon('i-copy'), hint: 'WasimAlsaeed@outlook.com', run: () => copyText('WasimAlsaeed@outlook.com') },
 		{ group: 'Actions', label: 'Send an email', icon: icon('i-mail'), run: () => { location.href = 'mailto:WasimAlsaeed@outlook.com'; } },

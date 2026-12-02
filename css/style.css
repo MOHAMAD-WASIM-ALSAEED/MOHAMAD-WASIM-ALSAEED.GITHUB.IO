@@ -326,7 +326,7 @@ kbd {
 /* Mobile dock */
 .dock { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 	.nav_links, .kbd_btn span, .kbd_btn kbd { display: none; }
 	.kbd_btn { padding: 0; width: 40px; border-color: transparent; }
 	.site_header { top: 10px; }
@@ -863,10 +863,64 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 	color: var(--accent);
 }
 
+.work_systems {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin-top: 6px;
+}
+.work_systems li {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px 18px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--surface-2);
+}
+.work_systems strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text); }
+.work_systems span { color: var(--muted); font-size: 14px; line-height: 1.55; }
+
 @media (max-width: 760px) {
 	.work_grid { grid-template-columns: 1fr; }
 	.work_card { min-height: 0; }
+	.work_systems { grid-template-columns: 1fr; }
 }
+
+/* =========================================================================
+   HONORS & AWARDS
+   ========================================================================= */
+.awards_grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	perspective: 1200px;
+}
+.award_card { display: flex; flex-direction: column; gap: 12px; transform-style: preserve-3d; }
+.award_top { display: flex; align-items: center; justify-content: space-between; }
+.award_icon {
+	display: grid;
+	place-items: center;
+	width: 52px; height: 52px;
+	border-radius: 15px;
+	background: linear-gradient(140deg, var(--accent), color-mix(in oklab, var(--accent) 45%, #f7c948));
+	color: var(--on-accent);
+	box-shadow: 0 12px 30px -12px var(--accent-glow);
+}
+.award_icon svg { width: 26px; height: 26px; }
+.award_card h3 {
+	margin-top: 8px;
+	font-family: var(--font-display);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -.015em;
+}
+.award_issuer { color: var(--accent); font-weight: 500; font-size: 14px; }
+.award_card p:not(.award_issuer) { color: var(--muted); font-size: 15px; }
+.award_card .work_org { color: var(--muted); }
+
+@media (max-width: 900px) { .awards_grid { grid-template-columns: 1fr; } }
 
 /* =========================================================================
    EXPERIENCE — TIMELINE
@@ -1036,7 +1090,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 }
 .to_top:hover { border-color: var(--accent); color: var(--accent); }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 	.site_footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 	.footer_inner { flex-direction: column; text-align: center; }
 	.footer_brand { flex-direction: column; }
@@ -1134,7 +1188,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 	pointer-events: none;
 }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 900px) { .toast { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@media (max-width: 1000px) { .toast { bottom: calc(96px + env(safe-area-inset-bottom)); } }
 
 /* =========================================================================
    THEME VIEW TRANSITION

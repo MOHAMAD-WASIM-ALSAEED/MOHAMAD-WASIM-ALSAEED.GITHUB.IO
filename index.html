@@ -26,7 +26,12 @@
 		"image": "https://mohamad-wasim-alsaeed.github.io/images/wasim3.png",
 		"email": "mailto:WasimAlsaeed@outlook.com",
 		"address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
-		"worksFor": { "@type": "Organization", "name": "ERES (EmaraTech)" },
+		"worksFor": { "@type": "Organization", "name": "EmaraTech" },
+		"award": [
+			"Central Grievance Committee Certificate of Appreciation (2026)",
+			"Certificate of Appreciation — GITEX 2025, Rental Disputes Center",
+			"Certificate of Appreciation — Smart Employee Platform, Digital Dubai (2025)"
+		],
 		"alumniOf": { "@type": "CollegeOrUniversity", "name": "Aleppo University" },
 		"knowsAbout": [".NET", "ASP.NET Core", "C#", "React", "Microservices", "Azure", "AWS", "SQL Server", "Oracle Database"],
 		"sameAs": [
@@ -97,6 +102,7 @@
 			<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></symbol>
 			<symbol id="i-hospital" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 			<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M12 4l-1 3h2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m5 7-3 6a3 3 0 0 0 6 0Zm14 0-3 6a3 3 0 0 0 6 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+			<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 6.5.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2Z" fill="currentColor"/></symbol>
 			<symbol id="i-grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 			<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 		</defs>
@@ -122,6 +128,7 @@
 			<a href="#skills" data-section="skills">Expertise</a>
 			<a href="#work" data-section="work">Work</a>
 			<a href="#experience" data-section="experience">Experience</a>
+			<a href="#awards" data-section="awards">Awards</a>
 			<a href="#contact" data-section="contact">Contact</a>
 		</nav>
 		<div class="header_actions">
@@ -288,8 +295,8 @@
 					<a class="card bento_cv" href="#experience" data-reveal data-spotlight>
 						<span class="mono_label">Currently at</span>
 						<span>
-							<span class="cv_title">ERES · EmaraTech</span>
-							<span class="cv_role">Real-estate solutions for the Dubai Land Department</span>
+							<span class="cv_title">EmaraTech</span>
+							<span class="cv_role">Government &amp; real-estate platforms in Dubai</span>
 						</span>
 						<span class="cv_icon"><svg><use href="#i-arrow"/></svg></span>
 					</a>
@@ -376,12 +383,17 @@
 					<article class="card work_card work_featured" data-reveal data-spotlight>
 						<div class="work_top">
 							<span class="work_icon"><svg><use href="#i-scale"/></svg></span>
-							<span class="mono_label">Real estate · Government · Dubai</span>
+							<span class="mono_label">Government · Real estate · Dubai</span>
 							<span class="badge">Current</span>
 						</div>
-						<h3>RDC virtual court for the Dubai Land Department</h3>
-						<p>At ERES, an EmaraTech subsidiary, I build real-estate solutions for the Dubai Land Department (DLD) — including the Rental Dispute Center (RDC) virtual court system for handling rental disputes digitally.</p>
-						<span class="work_org">ERES · EmaraTech</span>
+						<h3>Digital government platforms for Dubai</h3>
+						<p>At EmaraTech I develop and maintain government and real-estate systems used across Dubai.</p>
+						<ul class="work_systems">
+							<li><strong>RDC virtual court</strong><span>Virtual court system for the Rental Dispute Center, delivered for the Dubai Land Department (DLD).</span></li>
+							<li><strong>CGC</strong><span>Maintaining and developing the Central Grievance Committee system for Dubai government employees.</span></li>
+							<li><strong>Cancelled Projects</strong><span>Building and evolving the Cancelled Projects solution.</span></li>
+						</ul>
+						<span class="work_org">EmaraTech</span>
 					</article>
 					<article class="card work_card" data-reveal data-tilt data-spotlight>
 						<div class="work_top">
@@ -442,10 +454,12 @@
 								<span class="badge">Current</span>
 							</div>
 							<h3>Senior Full Stack .NET Developer</h3>
-							<p class="tl_company">EmaraTech · ERES</p>
+							<p class="tl_company">EmaraTech</p>
 							<ul class="tl_points">
-								<li>Build real-estate solutions for the Dubai Land Department (DLD) at ERES, an EmaraTech subsidiary.</li>
-								<li>Develop the Rental Dispute Center (RDC) virtual court system for handling rental disputes digitally.</li>
+								<li>Develop the Rental Dispute Center (RDC) virtual court system for the Dubai Land Department (DLD).</li>
+								<li>Maintain and develop the Central Grievance Committee (CGC) system for Dubai government employees.</li>
+								<li>Build and evolve the Cancelled Projects solution.</li>
+								<li>Recognised with three government certificates of appreciation (2025–2026).</li>
 							</ul>
 						</article>
 					</li>
@@ -513,11 +527,54 @@
 			</div>
 		</section>
 
+		<!-- ======================================== HONORS & AWARDS ======================================== -->
+		<section class="section" id="awards">
+			<div class="container">
+				<header class="section_head" data-reveal>
+					<span class="mono_label">05 — Honors &amp; awards</span>
+					<h2>Recognised by the <em>Government of Dubai</em>.</h2>
+				</header>
+
+				<div class="awards_grid">
+					<article class="card award_card" data-reveal data-tilt data-spotlight>
+						<div class="award_top">
+							<span class="award_icon"><svg><use href="#i-award"/></svg></span>
+							<span class="mono_label">Sep 2026</span>
+						</div>
+						<h3>Central Grievance Committee Certificate of Appreciation</h3>
+						<p class="award_issuer">Central Grievance Committee for Dubai Government Employees</p>
+						<p>Recognised for outstanding technical support to the Committee and for contributions that keep its work running smoothly and effectively.</p>
+						<span class="work_org">EmaraTech</span>
+					</article>
+					<article class="card award_card" data-reveal data-tilt data-spotlight>
+						<div class="award_top">
+							<span class="award_icon"><svg><use href="#i-award"/></svg></span>
+							<span class="mono_label">Oct 2025</span>
+						</div>
+						<h3>Certificate of Appreciation — GITEX 2025</h3>
+						<p class="award_issuer">Rental Disputes Center, Government of Dubai</p>
+						<p>Awarded for distinguished participation in successfully representing the Rental Disputes Center at GITEX 2025.</p>
+						<span class="work_org">EmaraTech</span>
+					</article>
+					<article class="card award_card" data-reveal data-tilt data-spotlight>
+						<div class="award_top">
+							<span class="award_icon"><svg><use href="#i-award"/></svg></span>
+							<span class="mono_label">Apr 2025</span>
+						</div>
+						<h3>Certificate of Appreciation — Smart Employee Platform</h3>
+						<p class="award_issuer">Digital Dubai Government Establishment</p>
+						<p>Received for contributing to the success of the Smart Employee Platform for government employee services.</p>
+						<span class="work_org">EmaraTech</span>
+					</article>
+				</div>
+			</div>
+		</section>
+
 		<!-- ======================================== CONTACT ======================================== -->
 		<section class="section contact" id="contact">
 			<div class="container">
 				<header class="section_head center" data-reveal>
-					<span class="mono_label">05 — Contact</span>
+					<span class="mono_label">06 — Contact</span>
 					<h2 class="contact_title">Let's build something<br><em>reliable together.</em></h2>
 					<p class="section_sub">For roles, consulting or project enquiries, email is the fastest way to reach me.</p>
 				</header>

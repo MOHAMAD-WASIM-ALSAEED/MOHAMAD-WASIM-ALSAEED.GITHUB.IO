@@ -88,9 +88,11 @@ if (!reduced && typeof window.Lenis !== 'undefined') {
 }
 
 function scrollToTarget(target) {
-	const el = typeof target === 'string' ? $(target) : target;
+	let el = typeof target === 'string' ? $(target) : target;
 	if (!el) return;
-	if (lenis) lenis.scrollTo(el, { offset: el.id === 'home' ? -200 : -20, duration: 1.4 });
+	// a pinned section moves inside its spacer, so aim for the spacer's top instead
+	if (el.parentElement?.classList.contains('pin-spacer')) el = el.parentElement;
+	if (lenis) lenis.scrollTo(el, { offset: el.id === 'home' ? -200 : el.classList.contains('pin-spacer') ? 0 : -20, duration: 1.4 });
 	else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 }
 document.addEventListener('click', (e) => {
@@ -164,6 +166,116 @@ function splitChars(el) {
 	return $$('.char', el);
 }
 
+/* Wrap every word of a heading in a mask so lines can rise into view.
+   Walks child nodes so inline markup like <em> and <br> survives. */
+function splitWords(el) {
+	const inners = [];
+	const walk = (node) => {
+		[...node.childNodes].forEach((child) => {
+			if (child.nodeType === Node.TEXT_NODE) {
+				const frag = document.createDocumentFragment();
+				child.textContent.split(/(\s+)/).forEach((part) => {
+					if (!part) return;
+					if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+					const mask = document.createElement('span');
+					mask.className = 'wmask';
+					const inner = document.createElement('span');
+					inner.className = 'winner';
+					inner.textContent = part;
+					mask.appendChild(inner);
+					frag.appendChild(mask);
+					inners.push(inner);
+				});
+				child.replaceWith(frag);
+			} else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+				walk(child);
+			}
+		});
+	};
+	walk(el);
+	return inners;
+}
+
+/* Decode effect: characters resolve left to right out of random glyphs */
+const GLYPHS = '!<>-_\\/[]{}=+*^?#ABCDEF0123456789';
+function scramble(el, duration = 700) {
+	if (el.dataset.scrambled) return;
+	el.dataset.scrambled = '1';
+	const final = el.textContent;
+	const start = performance.now();
+	const step = (now) => {
+		const p = Math.min((now - start) / duration, 1);
+		const solved = Math.floor(final.length * p);
+		let out = final.slice(0, solved);
+		for (let i = solved; i < final.length; i++) {
+			out += final[i] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+		}
+		el.textContent = out;
+		if (p < 1) requestAnimationFrame(step);
+		else el.textContent = final;
+	};
+	requestAnimationFrame(step);
+}
+
+/* =========================================================================
+   3D SCENE ↔ SECTIONS — each section owns a particle shape
+   ========================================================================= */
+const SECTION_SHAPES = { home: 0, about: 1, skills: 2, work: 3, experience: 4, awards: 4, contact: 5 };
+const morphState = { v: 0 };
+
+function morphTo(k) {
+	if (!hasGsap || reduced) { morphState.v = k; scene?.setMorph(k); return; }
+	const span = Math.abs(k - morphState.v);
+	gsap.to(morphState, {
+		v: k,
+		duration: Math.min(1.4 + span * 0.35, 2.8),
+		ease: 'power2.inOut',
+		overwrite: true,
+		onUpdate: () => scene?.setMorph(morphState.v),
+	});
+}
+
+// Works with or without GSAP: the section crossing the middle of the screen wins
+const morphObserver = new IntersectionObserver((entries) => {
+	entries.forEach((entry) => {
+		if (entry.isIntersecting && entry.target.id in SECTION_SHAPES) morphTo(SECTION_SHAPES[entry.target.id]);
+	});
+}, { rootMargin: '-45% 0px -45% 0px' });
+$$('main section[id]').forEach((s) => morphObserver.observe(s));
+
+/* =========================================================================
+   INTRO SEQUENCE — once per session
+   ========================================================================= */
+function playIntro() {
+	const intro = $('.intro');
+	let seen = false;
+	try { seen = sessionStorage.getItem('mw-intro') === '1'; sessionStorage.setItem('mw-intro', '1'); } catch (e) {}
+	if (!intro || seen) { intro?.remove(); return Promise.resolve(); }
+
+	if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+	window.scrollTo(0, 0);
+	lenis?.stop();
+	$('.logo', intro)?.classList.add('is-in');
+	const count = $('.intro_count', intro);
+	const counter = { v: 0 };
+	return new Promise((resolve) => {
+		gsap.timeline({
+			defaults: { ease: 'expo.out' },
+			onComplete: () => { intro.remove(); lenis?.start(); },
+		})
+			.from('.intro_mark', { scale: 0.4, opacity: 0, rotate: -20, duration: 0.9 })
+			.from('.intro_name .winner', { yPercent: 110, duration: 0.8, stagger: 0.06 }, 0.15)
+			.to(counter, {
+				v: 100, duration: 1.2, ease: 'power2.inOut',
+				onUpdate: () => { count.textContent = String(Math.round(counter.v)).padStart(3, '0'); },
+			}, 0.1)
+			.to('.intro_bar i', { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 0.1)
+			.to('.intro_inner', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in' }, 1.35)
+			.add(resolve, 1.65)
+			.to('.intro_panel', { yPercent: -100, duration: 1.1, ease: 'expo.inOut', stagger: 0.08 }, 1.5);
+	});
+}
+
 /* =========================================================================
    GSAP MOTION
    ========================================================================= */
@@ -171,35 +283,99 @@ function initMotion() {
 	gsap.registerPlugin(ScrollTrigger);
 	root.classList.add('motion-ready');
 
+	// --- Selected work: pinned horizontal gallery on wide screens (created first so later triggers measure the pin spacer)
+	const mm = gsap.matchMedia();
+	mm.add('(min-width: 1001px)', () => {
+		const section = $('#work');
+		const track = $('.work_grid', section);
+		const bar = $('.work_progress i', section);
+		section.classList.add('is-h');
+		// how far the track must travel so its last card lands at the container's right edge
+		const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
+		// cards lean into the direction of travel (CSS `rotate` composes with the tilt transform)
+		const lean = gsap.quickTo(track, '--lean', { duration: 0.8, ease: 'power3' });
+		gsap.to(track, {
+			x: () => -distance(),
+			ease: 'none',
+			scrollTrigger: {
+				trigger: section,
+				start: 'top top',
+				end: () => '+=' + distance(),
+				pin: true,
+				scrub: 1,
+				invalidateOnRefresh: true,
+				onUpdate: (self) => {
+					if (bar) bar.style.transform = `scaleX(${self.progress})`;
+					lean(gsap.utils.clamp(-12, 12, self.getVelocity() / -200));
+				},
+				onLeave: () => lean(0),
+				onLeaveBack: () => lean(0),
+			},
+		});
+		return () => { section.classList.remove('is-h'); track.style.removeProperty('--lean'); };
+	});
+
+	// --- Hero entrance (waits for the intro)
 	const chars = $$('[data-split]').flatMap(splitChars);
 	gsap.set('[data-split]', { opacity: 1 });
-	const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-	intro
-		.from(chars, { yPercent: 110, rotateX: -80, opacity: 0, duration: 1.2, stagger: 0.025 })
-		.fromTo('[data-hero]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 0.25)
-		.fromTo('[data-hero-visual]', { scale: 0.85, opacity: 0, rotate: -6 }, { scale: 1, opacity: 1, rotate: 0, duration: 1.6 }, 0.1)
-		.from('.float_chip', { scale: 0, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(2)' }, 0.8);
+	const hero = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+	hero
+		.from(chars, { yPercent: 120, rotateX: -90, opacity: 0, duration: 1.3, stagger: 0.03, transformOrigin: '50% 100%' })
+		.fromTo('[data-hero]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 0.3)
+		.fromTo('[data-hero-visual]', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1)
+		.fromTo('.portrait img', { clipPath: 'circle(0% at 50% 60%)', scale: 1.25 }, { clipPath: 'circle(50% at 50% 50%)', scale: 1, duration: 1.8, ease: 'expo.inOut', clearProps: 'clipPath,scale' }, 0.05)
+		.from('.portrait_ring', { rotate: -180, opacity: 0, duration: 1.6 }, 0.4)
+		.from('.float_chip', { scale: 0, opacity: 0, y: 30, duration: 0.9, stagger: 0.12, ease: 'back.out(2)' }, 0.9);
+	playIntro().then(() => {
+		hero.play();
+		$$('.logo:not(.is-in)').forEach((l) => l.classList.add('is-in'));
+	});
 
 	// Hero parallax on scroll
 	gsap.to('.hero_copy', {
-		yPercent: -12, opacity: 0.2, ease: 'none',
+		yPercent: -14, opacity: 0.15, ease: 'none',
 		scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
 	});
 	gsap.to('.hero_visual', {
-		yPercent: 18, ease: 'none',
+		yPercent: 22, scale: 0.92, ease: 'none',
 		scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
 	});
 
-	// Generic reveals, batched so siblings stagger together
-	ScrollTrigger.batch('[data-reveal]', {
-		start: 'top 88%',
-		once: true,
-		onEnter: (els) => gsap.fromTo(els,
-			{ y: 48, opacity: 0, filter: 'blur(8px)' },
-			{ y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', stagger: 0.09, clearProps: 'filter,transform' }),
+	// --- Section headings: words rise out of masks; labels decode
+	$$('.section_head').forEach((head) => {
+		const h2 = $('h2', head);
+		const words = h2 ? splitWords(h2) : [];
+		const label = $('.mono_label', head);
+		gsap.from(words, {
+			yPercent: 115, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: 0.05,
+			scrollTrigger: { trigger: head, start: 'top 85%', once: true, onEnter: () => label && scramble(label) },
+		});
 	});
 
-	// Timeline fill + 3D swing-in for cards
+	// --- Cards tip forward out of depth; other blocks fade up
+	ScrollTrigger.batch('.card[data-reveal]', {
+		start: 'top 90%',
+		once: true,
+		onEnter: (els) => {
+			gsap.fromTo(els,
+				{ opacity: 0, y: 90, z: -120, rotateX: -32, transformPerspective: 1100, transformOrigin: '50% 0%' },
+				{ opacity: 1, y: 0, z: 0, rotateX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.09, clearProps: 'transform' });
+			els.forEach((el, i) => $$('.work_top .mono_label, .award_top .mono_label, .tl_top .mono_label', el)
+				.forEach((l) => setTimeout(() => scramble(l, 600), 200 + i * 90)));
+		},
+	});
+	ScrollTrigger.batch('[data-reveal]:not(.card)', {
+		start: 'top 88%',
+		once: true,
+		onEnter: (els) => {
+			gsap.fromTo(els,
+				{ y: 48, opacity: 0, filter: 'blur(8px)' },
+				{ y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', stagger: 0.09, clearProps: 'filter,transform' });
+			els.forEach((el) => $$('.tl_top .mono_label', el).forEach((l) => setTimeout(() => scramble(l, 600), 250)));
+		},
+	});
+
+	// --- Timeline fill + alternating 3D swing-in
 	const fill = $('.timeline_fill');
 	ScrollTrigger.create({
 		trigger: '.timeline',
@@ -210,13 +386,23 @@ function initMotion() {
 	});
 	$$('.tl_item').forEach((item, i) => {
 		gsap.from($('.tl_card', item), {
-			rotateY: i % 2 ? -25 : 25, transformOrigin: i % 2 ? 'left center' : 'right center',
-			duration: 1.2, ease: 'expo.out',
+			rotateY: i % 2 ? -35 : 35, x: i % 2 ? 60 : -60, transformOrigin: i % 2 ? 'left center' : 'right center',
+			duration: 1.4, ease: 'expo.out',
 			scrollTrigger: { trigger: item, start: 'top 85%', once: true },
+		});
+		gsap.from($('.tl_dot', item), {
+			scale: 0, duration: 0.8, ease: 'back.out(3)',
+			scrollTrigger: { trigger: item, start: 'top 75%', once: true },
 		});
 	});
 
-	// Marquee skews with scroll velocity
+	// --- Awards: cards flip up like certificates being presented
+	gsap.from('.award_icon', {
+		rotateY: 180, scale: 0.4, duration: 1.4, ease: 'expo.out', stagger: 0.12,
+		scrollTrigger: { trigger: '.awards_grid', start: 'top 80%', once: true },
+	});
+
+	// --- Marquee skews with scroll velocity
 	const marquee = $('.marquee_track');
 	const skewTo = gsap.quickTo(marquee, '--skew', { duration: 0.5, ease: 'power3' });
 	ScrollTrigger.create({
@@ -227,6 +413,8 @@ function initMotion() {
 /* Fallback when GSAP is unavailable or motion is reduced */
 function showAllStatic() {
 	root.classList.add('motion-ready');
+	$('.intro')?.remove();
+	$$('.logo').forEach((l) => l.classList.add('is-in'));
 	$$('[data-reveal], [data-hero], [data-hero-visual], [data-split]').forEach((el) => { el.style.opacity = 1; });
 	const fill = $('.timeline_fill');
 	if (fill) fill.style.setProperty('--fill', 1);
@@ -578,5 +766,6 @@ import('./scene.js')
 	.then(({ initScene }) => {
 		scene = initScene($('#scene'), { reduced, anchor: $('.portrait') });
 		scene?.setAccent(getComputedStyle(root).getPropertyValue('--accent').trim());
+		scene?.setMorph(morphState.v);
 	})
 	.catch((err) => console.warn('3D scene unavailable:', err));

@@ -219,17 +219,10 @@ body::before {
 .brand_mark {
 	display: grid;
 	place-items: center;
-	width: 36px; height: 36px;
-	border-radius: 11px;
-	background: var(--accent);
-	color: var(--on-accent);
-	font-family: var(--font-display);
-	font-size: 14px;
-	letter-spacing: .02em;
-	box-shadow: 0 8px 24px -8px var(--accent-glow);
+	width: 40px; height: 40px;
+	flex-shrink: 0;
 }
 .brand_name { display: flex; flex-direction: column; font-family: var(--font-display); line-height: 1.1; letter-spacing: -.01em; }
-.brand_name small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 
 .nav_links {
 	position: relative;
@@ -1195,6 +1188,155 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
    ========================================================================= */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
+
+/* =========================================================================
+   LOGO — hexagon core with </>, dashed ring and an orbiting node
+   ========================================================================= */
+.logo { width: 100%; height: 100%; overflow: visible; }
+.logo * { transform-box: view-box; transform-origin: 50% 50%; }
+.logo_ring {
+	fill: none;
+	stroke: var(--accent);
+	stroke-opacity: .5;
+	stroke-width: 1.1;
+	stroke-dasharray: 1.6 3.2;
+	animation: logo-spin 28s linear infinite reverse;
+}
+.logo_orbit { animation: logo-spin 5s linear infinite; }
+.logo_dot { fill: var(--accent); filter: drop-shadow(0 0 2.5px var(--accent)); }
+.logo_core {
+	fill: url(#logo-grad);
+	stroke: url(#logo-grad);
+	stroke-width: 3.5;
+	stroke-linejoin: round;
+	filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--accent) 45%, transparent));
+	transition: transform .9s var(--ease-out);
+}
+.logo_l, .logo_r, .logo_s {
+	fill: none;
+	stroke: var(--on-accent);
+	stroke-width: 2.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform .6s var(--ease-out);
+}
+.logo_s { stroke-width: 2.4; stroke-opacity: .8; stroke-dasharray: 1; }
+
+/* hover: the hexagon turns one facet, the brackets open, the slash leans */
+.brand:hover .logo_core, .footer_brand:hover .logo_core { transform: rotate(60deg); }
+.brand:hover .logo_l, .footer_brand:hover .logo_l { transform: translateX(-1.8px); }
+.brand:hover .logo_r, .footer_brand:hover .logo_r { transform: translateX(1.8px); }
+.brand:hover .logo_s, .footer_brand:hover .logo_s { transform: rotate(14deg); }
+.brand:hover .logo_orbit { animation-duration: 1.6s; }
+
+/* draw-in once the page (or intro) is ready; JS adds .is-in */
+.motion-ready .logo:not(.is-in) > * { opacity: 0; }
+.logo.is-in .logo_core { animation: logo-core 1.1s var(--ease-out) backwards; }
+.logo.is-in .logo_halo { animation: logo-halo 1.2s var(--ease-out) .15s backwards; }
+.logo.is-in .logo_l { animation: logo-l .8s var(--ease-out) .4s backwards; }
+.logo.is-in .logo_r { animation: logo-r .8s var(--ease-out) .4s backwards; }
+.logo.is-in .logo_s { animation: logo-s .6s var(--ease-out) .65s backwards; }
+@keyframes logo-spin { to { transform: rotate(360deg); } }
+@keyframes logo-core { from { transform: scale(0) rotate(-180deg); } }
+@keyframes logo-halo { from { opacity: 0; transform: scale(.4) rotate(-90deg); } }
+@keyframes logo-l { from { opacity: 0; transform: translateX(5px); } }
+@keyframes logo-r { from { opacity: 0; transform: translateX(-5px); } }
+@keyframes logo-s { from { stroke-dashoffset: 1; } }
+
+/* =========================================================================
+   INTRO LOADER
+   ========================================================================= */
+.intro { display: none; }
+.js .intro {
+	display: grid;
+	place-items: center;
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	pointer-events: none;
+}
+.reveal-fallback .intro { display: none; }
+.intro_panels { position: absolute; inset: 0; display: flex; }
+.intro_panel {
+	flex: 1;
+	height: 100%;
+	margin-right: -1px;
+	background: var(--bg);
+	will-change: transform;
+}
+.intro_inner {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 18px;
+	width: min(640px, 86vw);
+	text-align: center;
+}
+.intro_mark { width: 104px; height: 104px; }
+.intro_name {
+	font-family: var(--font-display);
+	font-size: clamp(30px, 5vw, 48px);
+	font-weight: 600;
+	letter-spacing: -.035em;
+	line-height: 1.1;
+}
+.intro_meta { display: flex; justify-content: space-between; width: 100%; }
+.intro_count { color: var(--text); font-variant-numeric: tabular-nums; }
+.intro_bar { width: 100%; height: 2px; background: var(--border); overflow: hidden; border-radius: 2px; }
+.intro_bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+/* Word masks for headings */
+.wmask {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: top;
+	padding-bottom: .1em;
+	margin-bottom: -.1em;
+}
+.winner { display: inline-block; will-change: transform; }
+
+/* =========================================================================
+   SELECTED WORK — pinned horizontal gallery (desktop, motion on)
+   ========================================================================= */
+.work_progress { display: none; }
+#work.is-h {
+	display: flex;
+	align-items: center;
+	min-height: 100vh;
+	padding-block: 96px 48px;
+	overflow: hidden;
+}
+#work.is-h .section_head { margin-bottom: clamp(28px, 4vh, 48px); }
+#work.is-h .work_grid {
+	--lean: 0;
+	display: flex;
+	gap: 20px;
+	will-change: transform;
+}
+#work.is-h .work_card {
+	flex: 0 0 min(400px, 30vw);
+	min-height: 0;
+	rotate: y calc(var(--lean) * 1deg);
+	transition: border-color .3s;
+}
+#work.is-h .work_featured { flex-basis: min(900px, 62vw); }
+#work.is-h .work_progress {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 32px;
+}
+.work_progress i {
+	flex: 1;
+	max-width: 320px;
+	height: 2px;
+	background: var(--accent);
+	transform: scaleX(0);
+	transform-origin: left;
+	box-shadow: 0 0 0 0 transparent;
+	outline: 1px solid var(--border);
+}
+
 /* =========================================================================
    REDUCED MOTION
    ========================================================================= */
@@ -1206,4 +1348,5 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 		scroll-behavior: auto !important;
 	}
 	.js [data-reveal], .js [data-hero], .js [data-hero-visual], .js [data-split] { opacity: 1; }
+	.js .intro { display: none; }
 }

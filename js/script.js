@@ -320,8 +320,8 @@ function initMotion() {
 	gsap.set('[data-split]', { opacity: 1 });
 	const hero = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
 	hero
-		.from(chars, { yPercent: 120, rotateX: -90, opacity: 0, duration: 1.3, stagger: 0.03, transformOrigin: '50% 100%' })
-		.fromTo('[data-hero]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 0.3)
+		.from(chars, { yPercent: 120, rotateX: -90, opacity: 0, duration: 1.3, stagger: 0.03, transformOrigin: '50% 100%', clearProps: 'transform,transformOrigin' })
+		.fromTo('[data-hero]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08, clearProps: 'transform' }, 0.3)
 		.fromTo('[data-hero-visual]', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1)
 		.fromTo('.portrait img', { clipPath: 'circle(0% at 50% 60%)', scale: 1.25 }, { clipPath: 'circle(50% at 50% 50%)', scale: 1, duration: 1.8, ease: 'expo.inOut', clearProps: 'clipPath,scale' }, 0.05)
 		.from('.portrait_ring', { rotate: -180, opacity: 0, duration: 1.6 }, 0.4)
@@ -331,14 +331,29 @@ function initMotion() {
 		$$('.logo:not(.is-in)').forEach((l) => l.classList.add('is-in'));
 	});
 
-	// Hero parallax on scroll
-	gsap.to('.hero_copy', {
-		yPercent: -14, opacity: 0.15, ease: 'none',
-		scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-	});
-	gsap.to('.hero_visual', {
-		yPercent: 22, scale: 0.92, ease: 'none',
-		scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+	// Hero parallax on scroll. Offsets are rounded to whole pixels, and near the top
+	// the inline styles are removed entirely, so the text never rests at a sub-pixel
+	// offset or partial opacity (which renders blurry, especially with display scaling).
+	const heroCopy = $('.hero_copy');
+	const heroVisual = $('.hero_visual');
+	ScrollTrigger.create({
+		trigger: '.hero',
+		start: 'top top',
+		end: 'bottom top',
+		onUpdate: ({ progress: p }) => {
+			if (p < 0.004) {
+				heroCopy.style.transform = heroCopy.style.opacity = '';
+				heroVisual.style.transform = '';
+				return;
+			}
+			heroCopy.style.transform = `translate3d(0, ${Math.round(-p * 0.14 * heroCopy.offsetHeight)}px, 0)`;
+			heroCopy.style.opacity = (1 - p * 0.85).toFixed(3);
+			heroVisual.style.transform = `translate3d(0, ${Math.round(p * 0.22 * heroVisual.offsetHeight)}px, 0) scale(${(1 - p * 0.08).toFixed(4)})`;
+		},
+		onLeaveBack: () => {
+			heroCopy.style.transform = heroCopy.style.opacity = '';
+			heroVisual.style.transform = '';
+		},
 	});
 
 	// --- Section headings: words rise out of masks; labels decode
@@ -347,7 +362,7 @@ function initMotion() {
 		const words = h2 ? splitWords(h2) : [];
 		const label = $('.mono_label', head);
 		gsap.from(words, {
-			yPercent: 115, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: 0.05,
+			yPercent: 115, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: 0.05, clearProps: 'transform',
 			scrollTrigger: { trigger: head, start: 'top 85%', once: true, onEnter: () => label && scramble(label) },
 		});
 	});

@@ -370,7 +370,6 @@ kbd {
 	font-size: 15px;
 	white-space: nowrap;
 	transition: background-color .3s, border-color .3s, box-shadow .3s, color .3s;
-	will-change: transform;
 }
 .btn svg { transition: transform .35s var(--ease-out); }
 .btn:hover svg { transform: translate(2px, -2px); }
@@ -430,7 +429,7 @@ kbd {
 .hero_title .line { display: block; }
 /* Two-tone name: surname blends text and accent for a quieter emphasis */
 .hero_title .soft { color: color-mix(in oklab, var(--text) 42%, var(--accent)); }
-.char { display: inline-block; will-change: transform; }
+.char { display: inline-block; }
 .word { display: inline-block; white-space: nowrap; }
 
 .hero_role {
@@ -1293,7 +1292,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 	padding-bottom: .1em;
 	margin-bottom: -.1em;
 }
-.winner { display: inline-block; will-change: transform; }
+.winner { display: inline-block; }
 
 /* =========================================================================
    SELECTED WORK — pinned horizontal gallery (desktop, motion on)

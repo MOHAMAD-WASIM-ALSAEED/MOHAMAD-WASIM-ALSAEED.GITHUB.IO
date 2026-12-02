@@ -224,11 +224,11 @@ const SECTION_SHAPES = { home: 0, about: 1, skills: 2, work: 3, experience: 4, a
 const morphState = { v: 0 };
 
 function morphTo(k) {
-	if (!hasGsap || reduced) { morphState.v = k; scene?.setMorph(k); return; }
+	if (!hasGsap) { morphState.v = k; scene?.setMorph(k); return; }
 	const span = Math.abs(k - morphState.v);
 	gsap.to(morphState, {
 		v: k,
-		duration: Math.min(1.4 + span * 0.35, 2.8),
+		duration: reduced ? 2.6 : Math.min(1.4 + span * 0.35, 2.8),
 		ease: 'power2.inOut',
 		overwrite: true,
 		onUpdate: () => scene?.setMorph(morphState.v),
@@ -420,7 +420,39 @@ function showAllStatic() {
 	if (fill) fill.style.setProperty('--fill', 1);
 }
 
+/* Gentle motion for visitors whose system asks for reduced motion:
+   soft fades and a slow 3D scene, but no intro, parallax, pinning, flips or smooth-scroll. */
+function initGentleMotion() {
+	gsap.registerPlugin(ScrollTrigger);
+	root.classList.add('motion-ready', 'gentle');
+	$('.intro')?.remove();
+	$$('.logo').forEach((l) => l.classList.add('is-in'));
+
+	gsap.timeline({ defaults: { ease: 'power2.out', duration: 1.2 } })
+		.fromTo('[data-split]', { opacity: 0 }, { opacity: 1, stagger: 0.15 })
+		.fromTo('[data-hero]', { opacity: 0, y: 8 }, { opacity: 1, y: 0, stagger: 0.08, clearProps: 'transform' }, 0.2)
+		.fromTo('[data-hero-visual]', { opacity: 0 }, { opacity: 1, duration: 1.6 }, 0.1);
+
+	gsap.set('[data-reveal]', { opacity: 0 });
+	ScrollTrigger.batch('[data-reveal]', {
+		start: 'top 92%',
+		once: true,
+		onEnter: (els) => gsap.fromTo(els,
+			{ opacity: 0, y: 10 },
+			{ opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: 0.08, clearProps: 'transform' }),
+	});
+
+	const fill = $('.timeline_fill');
+	if (fill) ScrollTrigger.create({
+		trigger: '.timeline',
+		start: 'top 70%',
+		end: 'bottom 60%',
+		onUpdate: (self) => fill.style.setProperty('--fill', self.progress.toFixed(3)),
+	});
+}
+
 if (hasGsap && !reduced) initMotion();
+else if (hasGsap) initGentleMotion();
 else showAllStatic();
 
 /* =========================================================================
@@ -435,7 +467,7 @@ const inView = (els, cb, opts = { threshold: 0.4 }) => {
 
 inView($$('[data-count]'), (el) => {
 	const end = +el.dataset.count;
-	if (reduced) { el.textContent = end; return; }
+	if (reduced && !hasGsap) { el.textContent = end; return; }
 	const start = performance.now();
 	const dur = 1600;
 	const step = (now) => {
@@ -464,7 +496,7 @@ inView($$('[data-count]'), (el) => {
 
 	let radius = 160;
 	let vx = 0.003, vy = 0.004; // angular velocity (radians/frame)
-	const idle = { x: 0.0015, y: 0.0025 };
+	const idle = reduced ? { x: 0.0006, y: 0.001 } : { x: 0.0015, y: 0.0025 }; // slower drift in gentle mode
 	let dragging = false, lastX = 0, lastY = 0, visible = false;
 
 	const measure = () => { radius = sphere.clientWidth * 0.38; };
@@ -518,7 +550,7 @@ inView($$('[data-count]'), (el) => {
 	sphere.addEventListener('pointercancel', end);
 
 	draw();
-	if (reduced) return;
+	if (reduced && !hasGsap) return;
 	new IntersectionObserver(([entry]) => {
 		const was = visible;
 		visible = entry.isIntersecting;
@@ -602,15 +634,16 @@ $$('[data-spotlight]').forEach((el) => {
 	const el = $('.rotator_word');
 	const words = ['ASP.NET Core APIs', 'Microservices', 'Azure Cloud Solutions', 'React Interfaces'];
 	let i = 0;
-	if (reduced) return;
+	if (reduced && !hasGsap) return;
+	const shift = reduced ? 0 : 100; // gentle mode cross-fades without sliding
 	setInterval(() => {
 		i = (i + 1) % words.length;
 		if (hasGsap) {
 			gsap.to(el, {
-				yPercent: -100, opacity: 0, duration: 0.4, ease: 'power3.in',
+				yPercent: -shift, opacity: 0, duration: 0.4, ease: 'power3.in',
 				onComplete: () => {
 					el.textContent = words[i];
-					gsap.fromTo(el, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
+					gsap.fromTo(el, { yPercent: shift, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
 				},
 			});
 		} else {
@@ -764,7 +797,8 @@ $('#year').textContent = new Date().getFullYear();
    ========================================================================= */
 import('./scene.js')
 	.then(({ initScene }) => {
-		scene = initScene($('#scene'), { reduced, anchor: $('.portrait') });
+		// reduced-motion visitors get the slow "gentle" scene; fully static only if GSAP failed to load
+		scene = initScene($('#scene'), { reduced: reduced && !hasGsap, gentle: reduced, anchor: $('.portrait') });
 		scene?.setAccent(getComputedStyle(root).getPropertyValue('--accent').trim());
 		scene?.setMorph(morphState.v);
 	})

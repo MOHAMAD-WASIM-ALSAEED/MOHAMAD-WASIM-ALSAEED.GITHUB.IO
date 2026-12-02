@@ -1349,4 +1349,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 	}
 	.js [data-reveal], .js [data-hero], .js [data-hero-visual], .js [data-split] { opacity: 1; }
 	.js .intro { display: none; }
+	/* gentle mode keeps the logo's small orbit alive, just slower */
+	.logo_orbit { animation-duration: 10s !important; animation-iteration-count: infinite !important; }
+	.logo_ring { animation-duration: 48s !important; animation-iteration-count: infinite !important; }
 }

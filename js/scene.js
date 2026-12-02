@@ -7,7 +7,9 @@ import * as THREE from 'three';
 
 const SHAPES = 6; // must match the aP0…aP5 attributes in the shader
 
-export function initScene(canvas, { reduced = false, anchor = null } = {}) {
+export function initScene(canvas, { reduced = false, gentle = false, anchor = null } = {}) {
+	// gentle: keeps animating, but drifts and spins at well under half speed
+	const pace = gentle ? 0.4 : 1;
 	let renderer;
 	try {
 		renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -270,7 +272,6 @@ export function initScene(canvas, { reduced = false, anchor = null } = {}) {
 		ringB.material.color.set(hex);
 		if (reduced) render();
 	}
-	applyTheme();
 
 	/* ---------- Section poses ----------
 	   Each shape has a pose: where it sits on screen (in units of the visible
@@ -399,10 +400,11 @@ export function initScene(canvas, { reduced = false, anchor = null } = {}) {
 	function tick() {
 		if (!running) return;
 		const dt = Math.min(clock.getDelta(), 0.05);
-		frame(clock.elapsedTime, dt);
+		frame(clock.elapsedTime * pace, dt);
 		requestAnimationFrame(tick);
 	}
 
+	applyTheme();
 	resize();
 	if (reduced) {
 		render();

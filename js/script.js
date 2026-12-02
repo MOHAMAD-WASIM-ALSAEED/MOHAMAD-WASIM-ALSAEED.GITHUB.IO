@@ -235,7 +235,7 @@ if (hasGsap && !reduced) initMotion();
 else showAllStatic();
 
 /* =========================================================================
-   IN-VIEW HELPERS: counters, rings, meters
+   IN-VIEW HELPERS: counters
    ========================================================================= */
 const inView = (els, cb, opts = { threshold: 0.4 }) => {
 	const io = new IntersectionObserver((entries) => {
@@ -256,33 +256,6 @@ inView($$('[data-count]'), (el) => {
 	};
 	requestAnimationFrame(step);
 });
-
-inView($$('.ring'), (el) => el.classList.add('is-in'));
-
-/* =========================================================================
-   SKILL ACCORDION
-   ========================================================================= */
-$$('.skill_head').forEach((btn) => {
-	btn.addEventListener('click', () => {
-		const group = btn.closest('.skill_group');
-		const willOpen = !group.classList.contains('is_open');
-		$$('.skill_group').forEach((g) => {
-			g.classList.remove('is_open');
-			$('.skill_head', g).setAttribute('aria-expanded', 'false');
-		});
-		if (willOpen) {
-			group.classList.add('is_open');
-			btn.setAttribute('aria-expanded', 'true');
-		}
-		setTimeout(() => window.ScrollTrigger?.refresh(), 550);
-	});
-});
-// Meters animate in on first view, not on load
-const firstGroup = $('.skill_group.is_open');
-if (firstGroup) {
-	firstGroup.classList.remove('is_open');
-	inView([firstGroup], (g) => g.classList.add('is_open'), { threshold: 0.3 });
-}
 
 /* =========================================================================
    3D SKILL SPHERE (drag / inertia)

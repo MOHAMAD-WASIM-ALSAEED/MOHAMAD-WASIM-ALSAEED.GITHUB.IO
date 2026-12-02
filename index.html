@@ -1,487 +1,478 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>MOHAMAD WASIM ALSAEED</title>
-	<!-- J QUERY CDN -->
-	<script src = "https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-	<!--/J QUERY CDN -->
-	<!-- BOOTSTRAP CDN -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
-	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
-	<!-- /BOOTSTRAP CDN -->
-	<!-- ICON CDN -->
-	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-	<link rel="stylesheet" href="https://unpkg.com/jam-icons/css/jam.min.css">
-	<!--/ICON CDN -->
-	<!-- LINK CSS FILE -->
-	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<!--/LINK CSS FILE -->
-	<!-- ISOTOPES PLUGIN -->
-	<script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
-	<!--/ISOTOPES PLUGIN -->
-	<!-- OWL CAROUSEL -->
-	<link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
-	<script type="text/javascript" src="js/owl.carousel.min.js"></script>
-	<!--/OWL CAROUSEL -->
-	<!-- AOS ANIMATION CSS -->
-	<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-	<!--/AOS ANIMATION CSS -->
+	<title>Mohamad Wasim Alsaeed — Senior Full Stack .NET Developer</title>
+	<meta name="description" content="Mohamad Wasim Alsaeed — Senior Full Stack .NET Developer in Dubai with 8+ years building scalable web platforms with ASP.NET Core, React, Azure and microservices.">
+	<meta name="theme-color" content="#07080c">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Mohamad Wasim Alsaeed — Senior Full Stack .NET Developer">
+	<meta property="og:description" content="8+ years architecting scalable web solutions with .NET, React, Azure and microservices.">
+	<meta property="og:image" content="images/wasim3.png">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%234070F4'%3EMW%3C/text%3E%3C/svg%3E">
+
+	<!-- No-flash theme + accent, and a reveal fallback if animation scripts fail -->
+	<script>
+	(function () {
+		var root = document.documentElement;
+		root.classList.add('js');
+		try {
+			var theme = localStorage.getItem('mw-theme');
+			if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+			root.setAttribute('data-theme', theme);
+			var accent = localStorage.getItem('mw-accent');
+			if (accent) root.style.setProperty('--accent', accent);
+		} catch (e) {}
+		setTimeout(function () {
+			if (!root.classList.contains('motion-ready')) root.classList.add('reveal-fallback');
+		}, 3500);
+	})();
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://unpkg.com/jam-icons@2.0.0/css/jam.min.css">
+	<link rel="stylesheet" href="css/style.css">
+
+	<script type="importmap">
+	{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+	</script>
+	<link rel="preload" as="image" href="images/wasim3.png" fetchpriority="high">
 </head>
 <body>
+	<a class="skip_link" href="#main">Skip to content</a>
 
-	<!-- ======================================== THEME CHANGER======================================== -->
-	<div class="theme_btn dropdown-toggle" id="menu1" data-toggle="dropdown"  data-aos="zoom-in"><span class="material-icons-outlined">settings</span></div>
-	<div class="theme_box dropdown-menu" role="menu">
-		<div class="theme_mode">
-			<div class="light_mode">
-				<img src="images/light_mode.png" alt="" style="border: 2px solid #000">
-				<label for="">Light Mode</label>
-			</div>
-			<div class="dark_mode">
-				<img src="images/dark_mode.png" alt="">
-				<label for="">Dark Mode</label>
-			</div>
-		</div>
-		<div class="theme_colors">
-			<label for="">Colors: </label>
-			<div class="row mx-auto theme_shades">
+	<!-- Inline icon sprite -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<defs>
+			<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+			<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+			<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+			<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+			<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .9-1.9 2-1.9h2.1A4.9 4.9 0 0 0 21 9.8C21 5.9 17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7" r="1.3" fill="currentColor"/></symbol>
+			<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+			<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+			<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+			<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+			<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7.5h.01M7 16.5h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+			<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M9 9v11" stroke="currentColor" stroke-width="1.8"/></symbol>
+			<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1L19 8a2.1 2.1 0 0 0-3-3L5 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+			<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+			<symbol id="i-cmd" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12M6 9h12M6 15h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 9H7.5A1.5 1.5 0 1 1 9 7.5Zm6 0h1.5A1.5 1.5 0 1 0 15 7.5Zm-6 6H7.5A1.5 1.5 0 1 0 9 16.5Zm6 0h1.5a1.5 1.5 0 1 1-1.5 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+		</defs>
+	</svg>
 
-				<span data-color-code="#A97AFD" style="background:#A97AFD;"></span>
-				<span data-color-code="#87c0de" style="background:#87c0de;"></span>
-				<span data-color-code="#4070F4" style="background:#4070F4;"></span>
-				<span data-color-code="#048654" style="background:#048654;"></span>
-				<span data-color-code="#086391" style="background:#086391;"></span>
-				<span data-color-code="#f88b6d" style="background:#f88b6d;"></span>
-				<span data-color-code="#e51b4d" style="background:#e51b4d;"></span>
-				<span data-color-code="#5ed5ed" style="background:#5ed5ed;"></span>
-				<span data-color-code="#F7AD19" style="background:#F7AD19;"></span>
-				<span data-color-code="#24cbc7" style="background:#24cbc7;"></span>
-				<span data-color-code="#FE87AC" style="background:#FE87AC;"></span>
-				<span data-color-code="#00ECC2" style="background:#00ECC2;"></span>
-			</div>
-		</div>
-	</div>
-	<!-- ========================================/THEME CHANGER======================================== -->
-	<!-- ======================================== NAVBAR PORTION======================================== -->
-	<div class="container-fluid Navbar_Portion" id="Navbar_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="col-12 d-flex align-items-center justify-content-between">
-				<div class="nav_logo">
-					<span>
-                        <span class="material-icons-outlined">code</span>
-						<span>&nbsp;MOHAMAD WASIM ALSAEED</span>
-					</span>
-				</div>
-				<div class="nav_links d-xl-flex d-lg-flex d-none">
-					<li><a href="#Banner_Portion">Home</a></li>
-					<li><a href="#About_Me_Portion">About</a></li>
-					<li><a href="#Skills_Portion">Skills</a></li>
-					<li><a href="#Qualification_Portion">Qulification</a></li>
-					<li><a href="#Contect_Me_Portion">Connect</a></li>
-				</div>
-				<div class="small_navbar">
-					<div class="nav_btn dropdown-toggle" id="menu1" data-toggle="dropdown"><span class="material-icons-outlined">grid_view</span></div>
-					<div class="small_nav dropdown-menu" role="menu" aria-labelledby="menu1" style="top: 10px!important;">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center justify-content-start flex-column">
-								<li><a href="#Banner_Portion"><span class="material-icons-outlined">home</span><span>Home</span></a></li>
-								<li><a href="#About_Me_Portion"><span class="material-icons-outlined">edit_note</span><span>Skills</span></a></li>
-							</div>
-							<div class="d-flex align-items-center justify-content-start flex-column">
-								<li><a href="#Skills_Portion"><span class="material-icons-outlined">account_circle</span><span>About</span></a></li>
-								<li><a href="#Qualification_Portion"><span class="material-icons-outlined">school</span><span>Qualification</span></a></li>
-							</div>
-							<div class="d-flex align-items-center justify-content-start flex-column">
-								<li><a href="#Contect_Me_Portion"><span class="material-icons-outlined">business_center</span><span>Portfolio</span></a></li>
-								<li><a href="#Contect_Me_Portion"><span class="material-icons-outlined">help_outline</span><span>Help</span></a></li>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- ========================================/NAVBAR PORTION======================================= -->
-	<!-- ========================================BANNER PORTION======================================== -->
-	<div class="container-fluid Banner_Portion" id="Banner_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="col-12 d-flex align-items-center justify-content-between flex-xl-row flex-lg-row flex-column-reverse">
-				<div class="col-xl-6 col-lg-7 col-md-11 col-12" data-aos="zoom-in">
-					<div class="personal_info">
-						<span>Hello I'm</span>
-						<h1>MOHAMAD WASIM ALSAEED</h1>
-						<h4>Senior Full Stack .NET Developer</h4>
-						<p>Greetings, I am Mohamad Wasim Alsaeed,  a seasoned Full Stack Web Developer with a remarkable 8+ years tenure in the WEB field.</p>
-					</div>
-					<div class="contect_info">
-						<li><span class="material-icons">email</span><span>&nbsp;WasimAlsaeed@outlook.com</span></li>
-						<li><span class="material-icons">phone_in_talk</span><span>&nbsp;+971 567507562</span></li>
-						<!--<li><span class="material-icons">location_on</span><span>&nbsp;Mersin, Turkey</span></li>-->
-					</div>
-				</div>
-				<div class="img_container banner_img">
-					<img src="images/wasim3.png" alt="">
-				</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- ========================================/BANNER PORTION======================================== -->
-	<!-- ======================================== ABOUT US PORTION====================================== -->
-	<div class="container-fluid About_Me_Portion" id="About_Me_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="col-12 d-flex align-items-center justify-content-around flex-xl-row flex-lg-row flex-md-row flex-column">
-				<div class="col-xl-5 col-lg-6 col-md-5 col-sm-10 col-12 about_banner" data-aos="zoom-out">
-					<div class="img_container">
-						<img src="images/About_me.png" alt="">
-					</div>
-				</div>
-				<div class="col-xl-6 col-lg-6 col-md-7 col-sm-10 col-12 about_detail" data-aos="zoom-out">
-					<div class="Portion_Heading">
-						<h2>About Me</h2>
-					</div>
-					<p> I bring a wealth of dedicated experience in .NET development ,ASP.NET Core ,React, diverse
-						databases. My professional journey is marked by a demonstrated expertise in architecting scalable web solutions, coupled
-						with a notable focus on Azure-based cloud solutions. Additionally, I possess hands-on experience in Microservices
-						architecture, and my proficiency extends to adept frontend development tools.</p>
-					<div class="tags row mx-auto">
-						<li>.NET</li>
-						<li>ASP.NET CORE</li>
-						<li>AZURE | AWS </li>
-						<li>MICRO SERVICES</li>
-						<li>DOCKER</li>
-						<li>Kubernetes</li>
-						<li>RESTful API</li>
-						<li>REACT.JS</li>
-						<li>Unit Testing</li>
-						<li>HTML | CSS | JS | Bootstrap</li>
-						<li>Design Patterns</li>
-						<li>CI | CD | DevOps</li>
-						<li>Scrum | Agile</li>
-					</div>
-					<form method="get" action="Files/Mohamad-Wasim-Alsaeed-Resume.pdf">
-					<button type="submit"><span>Download CV&nbsp;</span><span class="jam jam-upload"></span></button>
-				</form>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- ========================================/SERVICES PORTION====================================== -->
-	<!-- ======================================== SKILLS PORTION======================================== -->
-	<div class="container-fluid Skills_Portion" id="Skills_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="Portion_Heading">
-				<h2>My SKills</h2>
-				<span>Skills</span>
-			</div>
-			<div class="col-12 Skills row mx-auto">
-				<div class="col-xl-6 col-lg-6 col-md-10 col-sm-11 col-12" data-aos="zoom-in">
-					<div class="progressbar_container mx-auto">
-						<h3>Technical Skills</h3>
-						<div class="mb-4">
-							<div class="tech_skills skill_set show_skills">
-								<span class="icon material-icons-outlined">settings_ethernet</span>
-								<div>
-									<h5>Backend Developement</h5>
-									<span>8+ years</span>
-								</div>
-								<span class="expand_more material-icons-outlined">chevron_right</span>
-							</div>
-							<div class="skills">
-								<div class="label">
-									<span>ASP.NET CORE</span>
-									<span>95%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi"></div>
-								</div>
-								<div class="label">
-									<span>RESTFULL API</span>
-									<span>95%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 85%;"></div>
-								</div>
-								<div class="label">
-									<span>DOCKER</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 75%;"></div>
-								</div>
-								<div class="label">
-									<span>AWS/AZURE</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 50%;"></div>
-								</div>
-							</div>
-						</div>
-						<div class="mb-4">
-							<div class="tech_skills skill_set">
-								<span class="icon material-icons-outlined">integration_instructions</span>
-								<div>
-									<h5>Frontend Developement</h5>
-									<span>5 years</span>
-								</div>
-								<span class="expand_more material-icons-outlined">chevron_right</span>
-							</div>
-							<div class="skills">
-								<div class="label">
-									<span>REACT.JS</span>
-									<span>95%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 85%;"></div>
-								</div>
-								<div class="label">
-									<span>HTML</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 76%;"></div>
-								</div>
-								<div class="label">
-									<span>BOOTSTRAP</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 72%;"></div>
-								</div>
-								<div class="label">
-									<span>CSS</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 60%;"></div>
-								</div>
+	<!-- 3D background (Three.js) -->
+	<canvas id="scene" aria-hidden="true"></canvas>
+	<div class="grain" aria-hidden="true"></div>
+	<div class="scroll_progress" aria-hidden="true"><span></span></div>
 
-							</div>
-						</div>
-						<div class="mb-4">
-							<div class="tech_skills skill_set">
-								<span class="icon material-icons-outlined">devices</span>
-								<div>
-									<h5>UI/UX Design</h5>
-									<span>5 years</span>
-								</div>
-								<span class="expand_more material-icons-outlined">chevron_right</span>
-							</div>
-							<div class="skills">
-								<div class="label">
-									<span>Photoshop</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 50%;"></div>
-								</div>
-								<div class="label">
-									<span>Figma</span>
-									<span>85%</span>
-								</div>
-								<div class="progress_bar">
-									<div class="progress_indi" style="width: 40%;"></div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-6 col-lg-6 col-md-10 col-sm-11 col-12" data-aos="zoom-in">
-					<h3>Professional Skills</h3>
-					<div class="col-xl-9 progress_container row mx-auto">
-						<div class="col-6">
-							<div class="circular_progress"><span>95%</span></div>
-							<span>Problem-Solving</span>
-						</div>
-						<div class="col-6">
-							<div class="circular_progress" style="background: conic-gradient(var(--theme_color) 0%,var(--theme_color) 82%,#F2F2F2 82%, #F2F2F2 100%);"><span>95%</span></div>
-							<span>Creativity</span>
-						</div>
-						<div class="col-6">
-							<div class="circular_progress" style="background: conic-gradient(var(--theme_color) 0%,var(--theme_color) 65%,#F2F2F2 65%, #F2F2F2 100%);"><span>90%</span></div>
-							<span>Team Work</span>
-						</div>
-						<div class="col-6">
-							<div class="circular_progress" style="background: conic-gradient(var(--theme_color) 0%,var(--theme_color) 75%,#F2F2F2 75%, #F2F2F2 100%);"><span>90%</span></div>
-							<span>Leadership</span>
-						</div>
-					</div>
-				</div>
-			</div>
+	<!-- Custom cursor (fine pointers only) -->
+	<div class="cursor" aria-hidden="true"><div class="cursor_dot"></div><div class="cursor_ring"></div></div>
+
+	<!-- ======================================== HEADER ======================================== -->
+	<header class="site_header" id="site_header">
+		<a href="#home" class="brand" aria-label="Mohamad Wasim Alsaeed — home">
+			<span class="brand_mark">MW</span>
+			<span class="brand_name">Mohamad&nbsp;Wasim</span>
+		</a>
+		<nav class="nav_links" aria-label="Primary">
+			<span class="nav_indicator" aria-hidden="true"></span>
+			<a href="#home" data-section="home">Home</a>
+			<a href="#about" data-section="about">About</a>
+			<a href="#skills" data-section="skills">Skills</a>
+			<a href="#experience" data-section="experience">Experience</a>
+			<a href="#contact" data-section="contact">Contact</a>
+		</nav>
+		<div class="header_actions">
+			<button class="kbd_btn" type="button" data-open-palette aria-label="Open command menu">
+				<svg><use href="#i-search"/></svg><span>Search</span><kbd>Ctrl K</kbd>
+			</button>
+			<button class="icon_btn" type="button" popovertarget="accent_pop" aria-label="Choose accent color">
+				<svg><use href="#i-palette"/></svg>
+			</button>
+			<button class="icon_btn theme_toggle" type="button" aria-label="Toggle light and dark theme">
+				<svg class="sun"><use href="#i-sun"/></svg>
+				<svg class="moon"><use href="#i-moon"/></svg>
+			</button>
 		</div>
-	</div>
-	<!-- ========================================/SKILLS PORTION======================================== -->
-	<!-- ======================================== QUALIFICATION PORTION================================= -->
-	<div class="container-fluid Qualification_Portion" id="Qualification_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="Portion_Heading">
-				<h2>Qualification</h2>
-				<span>My Experience</span>
-			</div>
-			<div class="col-xl-7 col-lg-7 col-md-7 col-12 qualification_tabs mx-auto">
-			</div>
-			<div class="col-xl-9 col-lg-9 col-12 mx-auto timeline education" data-aos="zoom-out">
-				<div class="timeline_item">
-					<h4>Senior Full Stack .NET Developer </h4>
-					<p>EmaraTech</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;MAY - 2024</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>Senior Full Stack .NET Developer</h4>
-					<p>GoWell Health Pty Ltd</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;JAN - 2022</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>Full Stack .NET Developer</h4>
-					<p>MeduNet</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;NOV - 2019</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>.NET Web Developer</h4>
-					<p>JUNGLE BIRD</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;JAN - 2019</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>.NET Web Developer</h4>
-					<p>Health in Touch</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;JAN - 2018</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>WPF Developer</h4>
-					<p>Beetronix</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;JAN - 2016</span></span>
-				</div>
-				<span class="timeline_icon material-icons-outlined" style="--i:0.1">devices</span>
-				<span class="timeline_icon material-icons-outlined" style="--i:1.03">terminal</span>			
-				<span class="timeline_icon material-icons-outlined" style="--i:1.95">settings_ethernet</span>		
-				<span class="timeline_icon material-icons-outlined" style="--i:2.9">integration_instructions</span>
-				<span class="timeline_icon material-icons-outlined" style="--i:3.9">computer</span>
-				<span class="timeline_icon material-icons-outlined" style="--i:5.9">dvr</span>
-			</div>
-			<div class="col-xl-9 col-lg-9 col-12 mx-auto timeline work" data-aos="zoom-out">
-				<div class="timeline_item">
-					<h4>App Developement</h4>
-					<p>RuncodeNow</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;2018 - 2020</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>Web Design</h4>
-					<p>RuncodeNow</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;2018 - 2020</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>Web Developement</h4>
-					<p>RuncodeNow</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;2018 - 2020</span></span>
-				</div>
-				<div class="timeline_item">
-					<h4>UI/UX Design</h4>
-					<p>RuncodeNow</p>
-					<span><span class="material-icons-outlined">calendar_month</span><span>&nbsp;2018 - 2020</span></span>
-				</div>
-				<span class="timeline_icon material-icons-outlined" style="--i:0.1">devices</span>
-				<span class="timeline_icon material-icons-outlined" style="--i:1.03">terminal</span>			
-				<span class="timeline_icon material-icons-outlined" style="--i:1.95">settings_ethernet</span>		
-				<span class="timeline_icon material-icons-outlined" style="--i:2.9">integration_instructions</span>
-			
-			</div>
+	</header>
+
+	<div id="accent_pop" popover class="accent_pop">
+		<p class="mono_label">Accent colour</p>
+		<div class="swatches" role="radiogroup" aria-label="Accent colour">
+			<button type="button" role="radio" style="--c:#4070F4" data-accent="#4070F4" aria-label="Blue"></button>
+			<button type="button" role="radio" style="--c:#A97AFD" data-accent="#A97AFD" aria-label="Violet"></button>
+			<button type="button" role="radio" style="--c:#00ECC2" data-accent="#00ECC2" aria-label="Mint"></button>
+			<button type="button" role="radio" style="--c:#5ed5ed" data-accent="#5ed5ed" aria-label="Sky"></button>
+			<button type="button" role="radio" style="--c:#e51b4d" data-accent="#e51b4d" aria-label="Crimson"></button>
+			<button type="button" role="radio" style="--c:#f88b6d" data-accent="#f88b6d" aria-label="Coral"></button>
+			<button type="button" role="radio" style="--c:#F7AD19" data-accent="#F7AD19" aria-label="Amber"></button>
+			<button type="button" role="radio" style="--c:#FE87AC" data-accent="#FE87AC" aria-label="Pink"></button>
 		</div>
 	</div>
 
-	<!-- ======================================== CONTECT ME PORTION================================= -->
-	<div class="container-fluid Contect_Me_Portion" id="Contect_Me_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="Portion_Heading" id="Portion_Heading2">
-				<h2>Get in Touch</h2>
-				<span>Let's Talk</span>
+	<!-- Mobile dock -->
+	<nav class="dock" aria-label="Quick navigation">
+		<a href="#home" data-section="home" aria-label="Home"><svg><use href="#i-home"/></svg></a>
+		<a href="#about" data-section="about" aria-label="About"><svg><use href="#i-user"/></svg></a>
+		<a href="#skills" data-section="skills" aria-label="Skills"><svg><use href="#i-code"/></svg></a>
+		<a href="#experience" data-section="experience" aria-label="Experience"><svg><use href="#i-brief"/></svg></a>
+		<a href="#contact" data-section="contact" aria-label="Contact"><svg><use href="#i-chat"/></svg></a>
+		<button type="button" data-open-palette aria-label="Open command menu"><svg><use href="#i-search"/></svg></button>
+	</nav>
+
+	<main id="main">
+		<!-- ======================================== HERO ======================================== -->
+		<section class="hero" id="home">
+			<div class="container hero_grid">
+				<div class="hero_copy">
+					<p class="status_pill" data-hero>
+						<span class="pulse" aria-hidden="true"></span>
+						Open to new opportunities · Dubai, UAE
+					</p>
+					<h1 class="hero_title" aria-label="Mohamad Wasim Alsaeed">
+						<span class="line" data-split>Mohamad Wasim</span>
+						<span class="line outline" data-split>Alsaeed</span>
+					</h1>
+					<p class="hero_role" data-hero>
+						Senior Full Stack .NET Developer
+						<span class="role_sep" aria-hidden="true">/</span>
+						<span class="rotator" aria-live="polite"><span class="rotator_word">Scalable APIs</span></span>
+					</p>
+					<p class="hero_lead" data-hero>
+						A seasoned full stack engineer with 8+ years on the web — architecting scalable
+						.NET platforms, cloud-native services on Azure, and fast React interfaces.
+					</p>
+					<div class="hero_ctas" data-hero>
+						<a href="#contact" class="btn btn_primary" data-magnetic>
+							<span>Let's talk</span><svg><use href="#i-arrow"/></svg>
+						</a>
+						<a href="Files/Mohamad-Wasim-Alsaeed-Resume.pdf" class="btn btn_ghost" download data-magnetic>
+							<span>Download CV</span><svg><use href="#i-download"/></svg>
+						</a>
+					</div>
+					<ul class="hero_meta" data-hero>
+						<li><a href="mailto:WasimAlsaeed@outlook.com"><svg><use href="#i-mail"/></svg>WasimAlsaeed@outlook.com</a></li>
+						</ul>
+				</div>
+				<div class="hero_visual" data-hero-visual>
+					<div class="portrait" data-tilt>
+						<div class="portrait_ring" aria-hidden="true"></div>
+						<img src="images/wasim3.png" alt="Portrait of Mohamad Wasim Alsaeed" width="1024" height="1024" fetchpriority="high">
+						<span class="glare" aria-hidden="true"></span>
+					</div>
+					<div class="float_chip chip_a" aria-hidden="true"><span class="mono_label">stack</span>.NET 8 · React</div>
+					<div class="float_chip chip_b" aria-hidden="true"><span class="mono_label">cloud</span>Azure · AWS</div>
+					<div class="float_chip chip_c" aria-hidden="true"><span class="mono_label">exp</span>8+ yrs</div>
+				</div>
 			</div>
-			<div class="col-12 row mx-auto">
-				<div class="col-xl-6 col-lg-6 col-md-6 col-sm-11 col-12" data-aos="zoom-in">
-					<div class="contect_card">
-						<div class="icon">
-							<span class="material-icons-outlined">mail</span>
-						</div>
-						<div class="contect_detail">
-							<h5>Email Id</h5>
-							<span>WASIMALSAEED@OUTLOOK.COM</span>
-						</div>
-					</div>
-					<div class="contect_card">
-						<div class="icon">
-							<span class="material-icons-outlined">phone</span>
-						</div>
-						<div class="contect_detail">
-							<h5>Phone No</h5>
-							<span>+971 567507562</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-6 col-lg-6 col-md-6 col-sm-11 col-12" data-aos="zoom-in">
-					<div class="contect_card">
-						<div class="icon">
-							<span class="material-icons-outlined">location_on</span>
-						</div>
-						<div class="contect_detail">
-							<h5>Address</h5>
-							<span>Dubai,UAE</span>
-						</div>
-					</div>
-					<div class="contect_card">
-						<div class="icon">
-							<span class="material-icons-outlined">data_object</span>
-						</div>
-						<div class="contect_detail">
-							<h5>Hire Me On UpWork</h5>
-							<span><a href="https://www.upwork.com/freelancers/mohamadwasimalsaeed">UpWork Profile</a></span>
-						</div>
-					</div>
-				</div>
+			<a href="#about" class="scroll_hint" aria-label="Scroll to About">
+				<span class="mono_label">Scroll</span>
+				<span class="scroll_line" aria-hidden="true"></span>
+			</a>
+		</section>
+
+		<!-- ======================================== MARQUEE ======================================== -->
+		<div class="marquee" aria-label="Technologies">
+			<div class="marquee_track">
+				<ul>
+					<li>.NET</li><li>ASP.NET Core</li><li>C#</li><li>React.js</li><li>Azure</li><li>AWS</li><li>Microservices</li><li>Docker</li><li>Kubernetes</li><li>RESTful APIs</li><li>CI/CD</li><li>Design Patterns</li>
+				</ul>
+				<ul aria-hidden="true">
+					<li>.NET</li><li>ASP.NET Core</li><li>C#</li><li>React.js</li><li>Azure</li><li>AWS</li><li>Microservices</li><li>Docker</li><li>Kubernetes</li><li>RESTful APIs</li><li>CI/CD</li><li>Design Patterns</li>
+				</ul>
 			</div>
 		</div>
-	</div>
-	<!-- ========================================/CONTECT ME PORTION================================= -->
-	<!-- ======================================== FOOTER PORTION================================= -->
-	<div class="container-fluid Footer_Portion">
-		<div class="col-xl-10 mx-auto">
-			<div class="col-12 d-flex align-items-center justify-content-between flex-xl-row flex-lg-row flex-md-row flex-sm-row flex-column">
-				<p class="mb-0">&copy;&nbsp;All rights reserved MOHAMAD WASIM ALSAEED 2026</p>
-				<div class="social_media">
-					<li><a href="https://www.linkedin.com/in/wasimalsaeed" class="jam jam-linkedin"></a></li>
-					<li><a href="https://github.com/MOHAMAD-WASIM-ALSAEED" class="jam jam-github"></a></li>
-					<li><a href="https://twitter.com/waseem_ALSAEED" class="jam jam-twitter"></a></li>
-					<li><a href="https://www.facebook.com/wasimalsaeed007" class="jam jam-facebook"></a></li>
-					<li><a href="https://wa.me/message/PVKYA4XORW6FN1" class="jam jam-whatsapp"></a></li>
-					<li><a href="https://www.instagram.com/wasim_alsaeed" class="jam jam-instagram"></a></li>
+
+		<!-- ======================================== ABOUT ======================================== -->
+		<section class="section" id="about">
+			<div class="container">
+				<header class="section_head" data-reveal>
+					<span class="mono_label">01 — About</span>
+					<h2>Engineering web platforms that <em>scale</em>.</h2>
+				</header>
+
+				<div class="bento">
+					<article class="card bento_bio" data-reveal data-spotlight>
+						<span class="mono_label">Profile</span>
+						<p>
+							I bring a wealth of dedicated experience in <strong>.NET development</strong>, <strong>ASP.NET Core</strong>,
+							<strong>React</strong> and diverse databases. My journey is marked by a demonstrated expertise in
+							architecting scalable web solutions, with a notable focus on <strong>Azure-based cloud solutions</strong>.
+							I also have hands-on experience with <strong>microservices architecture</strong>, and my proficiency
+							extends to modern frontend tooling.
+						</p>
+					</article>
+
+					<article class="card stat" data-reveal data-spotlight>
+						<span class="stat_num"><span data-count="8">8</span>+</span>
+						<span class="stat_label">Years building for the web</span>
+					</article>
+
+					<article class="card stat" data-reveal data-spotlight>
+						<span class="stat_num"><span data-count="6">6</span></span>
+						<span class="stat_label">Companies shipped with</span>
+					</article>
+
+					<article class="card bento_loc" data-reveal data-spotlight>
+						<svg class="card_icon"><use href="#i-pin"/></svg>
+						<div>
+							<span class="mono_label">Based in</span>
+							<p class="loc_city">Dubai, UAE</p>
+							<p class="loc_time"><span id="dubai_time">--:--</span> local time</p>
+						</div>
+					</article>
+
+					<article class="card bento_stack" data-reveal data-spotlight>
+						<span class="mono_label">Toolbox</span>
+						<ul class="tags">
+							<li>.NET</li><li>ASP.NET Core</li><li>Azure | AWS</li><li>Microservices</li><li>Docker</li>
+							<li>Kubernetes</li><li>RESTful API</li><li>React.js</li><li>Unit Testing</li>
+							<li>HTML | CSS | JS | Bootstrap</li><li>Design Patterns</li><li>CI | CD | DevOps</li><li>Scrum | Agile</li>
+						</ul>
+					</article>
+
+					<a class="card bento_cv" href="Files/Mohamad-Wasim-Alsaeed-Resume.pdf" download data-reveal data-spotlight>
+						<span class="mono_label">Résumé</span>
+						<span class="cv_title">Download my CV</span>
+						<span class="cv_icon"><svg><use href="#i-download"/></svg></span>
+					</a>
 				</div>
 			</div>
+		</section>
+
+		<!-- ======================================== SKILLS ======================================== -->
+		<section class="section" id="skills">
+			<div class="container">
+				<header class="section_head" data-reveal>
+					<span class="mono_label">02 — Skills</span>
+					<h2>A full stack, <em>end to end</em>.</h2>
+				</header>
+
+				<div class="skills_grid">
+					<div class="card sphere_card" data-reveal data-spotlight>
+						<span class="mono_label">Drag to spin</span>
+						<div class="sphere" id="skill_sphere" aria-label="Technology cloud" role="img">
+							<span>.NET</span><span>C#</span><span>ASP.NET Core</span><span>React</span><span>Azure</span>
+							<span>AWS</span><span>Docker</span><span>Kubernetes</span><span>REST</span><span>Microservices</span>
+							<span>SQL Server</span><span>EF Core</span><span>CI/CD</span><span>DevOps</span><span>Git</span>
+							<span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Bootstrap</span>
+							<span>Unit Testing</span><span>Figma</span><span>Photoshop</span><span>Scrum</span><span>Agile</span>
+							<span>Design Patterns</span><span>WPF</span><span>Clean Architecture</span>
+						</div>
+					</div>
+
+					<div class="skill_groups" data-reveal>
+						<div class="skill_group is_open">
+							<button class="skill_head" type="button" aria-expanded="true" aria-controls="sg_backend">
+								<span class="skill_icon"><svg><use href="#i-server"/></svg></span>
+								<span class="skill_title"><strong>Backend Development</strong><small>8+ years</small></span>
+								<svg class="skill_chev"><use href="#i-chev"/></svg>
+							</button>
+							<div class="skill_body" id="sg_backend">
+								<div class="meters">
+									<div class="meter" style="--v:95"><span>ASP.NET Core</span><span class="meter_val">95%</span><i></i></div>
+									<div class="meter" style="--v:95"><span>RESTful API</span><span class="meter_val">95%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>Docker</span><span class="meter_val">85%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>AWS / Azure</span><span class="meter_val">85%</span><i></i></div>
+								</div>
+							</div>
+						</div>
+						<div class="skill_group">
+							<button class="skill_head" type="button" aria-expanded="false" aria-controls="sg_frontend">
+								<span class="skill_icon"><svg><use href="#i-layout"/></svg></span>
+								<span class="skill_title"><strong>Frontend Development</strong><small>5 years</small></span>
+								<svg class="skill_chev"><use href="#i-chev"/></svg>
+							</button>
+							<div class="skill_body" id="sg_frontend">
+								<div class="meters">
+									<div class="meter" style="--v:95"><span>React.js</span><span class="meter_val">95%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>HTML</span><span class="meter_val">85%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>Bootstrap</span><span class="meter_val">85%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>CSS</span><span class="meter_val">85%</span><i></i></div>
+								</div>
+							</div>
+						</div>
+						<div class="skill_group">
+							<button class="skill_head" type="button" aria-expanded="false" aria-controls="sg_design">
+								<span class="skill_icon"><svg><use href="#i-pen"/></svg></span>
+								<span class="skill_title"><strong>UI/UX Design</strong><small>5 years</small></span>
+								<svg class="skill_chev"><use href="#i-chev"/></svg>
+							</button>
+							<div class="skill_body" id="sg_design">
+								<div class="meters">
+									<div class="meter" style="--v:85"><span>Photoshop</span><span class="meter_val">85%</span><i></i></div>
+									<div class="meter" style="--v:85"><span>Figma</span><span class="meter_val">85%</span><i></i></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="rings" data-reveal>
+					<div class="ring" style="--v:95"><svg viewBox="0 0 120 120"><circle class="ring_bg" cx="60" cy="60" r="52"/><circle class="ring_fg" cx="60" cy="60" r="52"/></svg><span class="ring_val">95%</span><span class="ring_label">Problem-Solving</span></div>
+					<div class="ring" style="--v:95"><svg viewBox="0 0 120 120"><circle class="ring_bg" cx="60" cy="60" r="52"/><circle class="ring_fg" cx="60" cy="60" r="52"/></svg><span class="ring_val">95%</span><span class="ring_label">Creativity</span></div>
+					<div class="ring" style="--v:90"><svg viewBox="0 0 120 120"><circle class="ring_bg" cx="60" cy="60" r="52"/><circle class="ring_fg" cx="60" cy="60" r="52"/></svg><span class="ring_val">90%</span><span class="ring_label">Team Work</span></div>
+					<div class="ring" style="--v:90"><svg viewBox="0 0 120 120"><circle class="ring_bg" cx="60" cy="60" r="52"/><circle class="ring_fg" cx="60" cy="60" r="52"/></svg><span class="ring_val">90%</span><span class="ring_label">Leadership</span></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ======================================== EXPERIENCE ======================================== -->
+		<section class="section" id="experience">
+			<div class="container">
+				<header class="section_head" data-reveal>
+					<span class="mono_label">03 — Experience</span>
+					<h2>A decade of <em>shipping</em>.</h2>
+				</header>
+
+				<div class="timeline_wrap">
+				<span class="timeline_rail" aria-hidden="true"><span class="timeline_fill"></span></span>
+				<ol class="timeline">
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top">
+								<span class="mono_label">Since May 2024</span>
+								<span class="badge">Latest</span>
+							</div>
+							<h3>Senior Full Stack .NET Developer</h3>
+							<p class="tl_company">EmaraTech</p>
+							<span class="tl_index" aria-hidden="true">01</span>
+						</article>
+					</li>
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top"><span class="mono_label">Since Jan 2022</span></div>
+							<h3>Senior Full Stack .NET Developer</h3>
+							<p class="tl_company">GoWell Health Pty Ltd</p>
+							<span class="tl_index" aria-hidden="true">02</span>
+						</article>
+					</li>
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top"><span class="mono_label">Since Nov 2019</span></div>
+							<h3>Full Stack .NET Developer</h3>
+							<p class="tl_company">MeduNet</p>
+							<span class="tl_index" aria-hidden="true">03</span>
+						</article>
+					</li>
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top"><span class="mono_label">Since Jan 2019</span></div>
+							<h3>.NET Web Developer</h3>
+							<p class="tl_company">Jungle Bird</p>
+							<span class="tl_index" aria-hidden="true">04</span>
+						</article>
+					</li>
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top"><span class="mono_label">Since Jan 2018</span></div>
+							<h3>.NET Web Developer</h3>
+							<p class="tl_company">Health in Touch</p>
+							<span class="tl_index" aria-hidden="true">05</span>
+						</article>
+					</li>
+					<li class="tl_item" data-reveal>
+						<span class="tl_dot" aria-hidden="true"></span>
+						<article class="card tl_card" data-tilt data-spotlight>
+							<div class="tl_top"><span class="mono_label">Since Jan 2016</span></div>
+							<h3>WPF Developer</h3>
+							<p class="tl_company">Beetronix</p>
+							<span class="tl_index" aria-hidden="true">06</span>
+						</article>
+					</li>
+				</ol>
+				</div>
+			</div>
+		</section>
+
+		<!-- ======================================== CONTACT ======================================== -->
+		<section class="section contact" id="contact">
+			<div class="container">
+				<header class="section_head center" data-reveal>
+					<span class="mono_label">04 — Contact</span>
+					<h2 class="contact_title">Have a project in mind?<br><em>Let's build it.</em></h2>
+				</header>
+
+				<div class="contact_cta" data-reveal>
+					<a class="btn btn_primary btn_xl" href="mailto:WasimAlsaeed@outlook.com" data-magnetic>
+						<svg><use href="#i-mail"/></svg><span>WasimAlsaeed@outlook.com</span>
+					</a>
+					<button class="btn btn_ghost" type="button" data-copy="WasimAlsaeed@outlook.com" data-magnetic>
+						<svg><use href="#i-copy"/></svg><span>Copy email</span>
+					</button>
+				</div>
+
+				<div class="contact_grid">
+					<a class="card contact_card" href="https://www.upwork.com/freelancers/mohamadwasimalsaeed" target="_blank" rel="noopener" data-reveal data-spotlight>
+						<svg class="card_icon"><use href="#i-brief"/></svg>
+						<span class="mono_label">Freelance</span>
+						<strong>Hire me on UpWork</strong>
+						<svg class="card_arrow"><use href="#i-arrow"/></svg>
+					</a>
+					<a class="card contact_card" href="https://www.linkedin.com/in/wasimalsaeed" target="_blank" rel="noopener" data-reveal data-spotlight>
+						<span class="card_icon jam jam-linkedin" aria-hidden="true"></span>
+						<span class="mono_label">LinkedIn</span>
+						<strong>Connect with me</strong>
+						<svg class="card_arrow"><use href="#i-arrow"/></svg>
+					</a>
+					<a class="card contact_card" href="https://github.com/MOHAMAD-WASIM-ALSAEED" target="_blank" rel="noopener" data-reveal data-spotlight>
+						<span class="card_icon jam jam-github" aria-hidden="true"></span>
+						<span class="mono_label">GitHub</span>
+						<strong>See my code</strong>
+						<svg class="card_arrow"><use href="#i-arrow"/></svg>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ======================================== FOOTER ======================================== -->
+	<footer class="site_footer">
+		<div class="container footer_inner">
+			<p>&copy; <span id="year">2026</span> Mohamad Wasim Alsaeed. All rights reserved.</p>
+			<ul class="socials">
+				<li><a href="https://www.linkedin.com/in/wasimalsaeed" target="_blank" rel="noopener" class="jam jam-linkedin" aria-label="LinkedIn"></a></li>
+				<li><a href="https://github.com/MOHAMAD-WASIM-ALSAEED" target="_blank" rel="noopener" class="jam jam-github" aria-label="GitHub"></a></li>
+				<li><a href="https://twitter.com/waseem_ALSAEED" target="_blank" rel="noopener" class="jam jam-twitter" aria-label="Twitter / X"></a></li>
+				<li><a href="https://www.facebook.com/wasimalsaeed007" target="_blank" rel="noopener" class="jam jam-facebook" aria-label="Facebook"></a></li>
+				<li><a href="https://www.instagram.com/wasim_alsaeed" target="_blank" rel="noopener" class="jam jam-instagram" aria-label="Instagram"></a></li>
+			</ul>
+			<button class="to_top" type="button" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
 		</div>
-	</div>
-	<!-- ========================================/FOOTER PORTION================================= -->
-	<!-- ======================================== SCROLL TO TOP================================= -->
-	<button class="scroll_to_top"><span class="jam jam-arrow-up"></span></button>
-	<!-- ========================================/SCROLL TO TOP================================= -->
-	
-	<script type="text/javascript" src="js/script.js"></script>
-	<!-- AOS ANIMATION -->
-	<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-	<script>
-	AOS.init({
-		offset: 150,
-		duration: 700,
-	});
-	</script>
+	</footer>
+
+	<!-- ======================================== COMMAND PALETTE ======================================== -->
+	<dialog class="palette" id="palette" aria-label="Command menu">
+		<div class="palette_search">
+			<svg><use href="#i-search"/></svg>
+			<input type="text" id="palette_input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette_list">
+			<kbd>Esc</kbd>
+		</div>
+		<ul class="palette_list" id="palette_list" role="listbox"></ul>
+		<div class="palette_foot mono_label"><span>↑↓ navigate</span><span>↵ select</span><span>Ctrl K toggle</span></div>
+	</dialog>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+	<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+	<script type="module" src="js/script.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-

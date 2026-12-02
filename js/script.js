@@ -124,7 +124,8 @@ onScroll();
 
 const indicator = $('.nav_indicator');
 function moveIndicator(link) {
-	if (!link || getComputedStyle(link.parentElement).display === 'none') return;
+	if (!link) { indicator.style.opacity = '0'; return; }
+	if (getComputedStyle(link.parentElement).display === 'none') return;
 	indicator.style.width = link.offsetWidth + 'px';
 	indicator.style.transform = `translateX(${link.offsetLeft}px)`;
 	indicator.style.opacity = '1';
@@ -411,7 +412,7 @@ $$('[data-spotlight]').forEach((el) => {
    ========================================================================= */
 (function rotator() {
 	const el = $('.rotator_word');
-	const words = ['Scalable APIs', 'Cloud on Azure', 'Microservices', 'React Interfaces', 'Clean Architecture'];
+	const words = ['ASP.NET Core APIs', 'Microservices', 'Azure Cloud Solutions', 'React Interfaces'];
 	let i = 0;
 	if (reduced) return;
 	setInterval(() => {
@@ -473,7 +474,8 @@ $('#year').textContent = new Date().getFullYear();
 	const commands = [
 		{ group: 'Navigate', label: 'Home', icon: icon('i-home'), run: go('#home') },
 		{ group: 'Navigate', label: 'About', icon: icon('i-user'), run: go('#about') },
-		{ group: 'Navigate', label: 'Skills', icon: icon('i-code'), run: go('#skills') },
+		{ group: 'Navigate', label: 'Expertise', icon: icon('i-code'), run: go('#skills') },
+		{ group: 'Navigate', label: 'Selected work', icon: icon('i-star'), run: go('#work') },
 		{ group: 'Navigate', label: 'Experience', icon: icon('i-brief'), run: go('#experience') },
 		{ group: 'Navigate', label: 'Contact', icon: icon('i-chat'), run: go('#contact') },
 		{ group: 'Actions', label: 'Copy email address', icon: icon('i-copy'), hint: 'WasimAlsaeed@outlook.com', run: () => copyText('WasimAlsaeed@outlook.com') },

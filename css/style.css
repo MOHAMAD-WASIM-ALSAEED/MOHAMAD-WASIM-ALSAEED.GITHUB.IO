@@ -441,8 +441,9 @@ kbd {
 	font-size: clamp(18px, 2.2vw, 24px);
 	font-weight: 500;
 }
-.role_sep { color: var(--muted); }
-.rotator { position: relative; display: inline-block; color: var(--accent); }
+/* the rotating skills always sit on their own line under the title */
+.role_sep { display: none; }
+.rotator { position: relative; display: block; flex-basis: 100%; color: var(--accent); }
 .rotator_word { display: inline-block; }
 
 .hero_lead {
@@ -547,8 +548,6 @@ kbd {
 .chip_b { bottom: 12%; right: -4%; animation-delay: -2s; }
 .chip_c { bottom: -2%; left: 6%; animation-delay: -4s; }
 .chip_d { top: 0; right: 2%; animation-delay: -1s; --z: 60px; }
-.chip_e { top: 50%; left: -4%; animation-delay: -3s; --z: 80px; }
-.chip_f { top: 40%; right: -1%; animation-delay: -5s; --z: 100px; }
 @keyframes bob {
 	0%, 100% { transform: translateZ(var(--z, 0px)); }
 	50% { transform: translateZ(var(--z, 0px)) translateY(-10px); }
@@ -588,15 +587,12 @@ kbd {
 	.chip_b { right: -14%; --z: 25px; }
 	.chip_c { --z: 45px; }
 	.chip_d { right: -12%; top: -2%; --z: 30px; }
-	.chip_e { left: -16%; --z: 40px; }
-	.chip_f { right: -16%; --z: 50px; }
 	.scroll_hint { display: none; }
 }
 @media (max-width: 600px) {
-	/* phones: fewer, smaller chips so the photo stays clear */
+	/* phones: smaller chips so the photo stays clear */
 	.float_chip { padding: 7px 10px; font-size: 12.5px; border-radius: 12px; }
 	.float_chip .mono_label { font-size: 9px; }
-	.chip_e, .chip_f { display: none; }
 }
 
 /* =========================================================================

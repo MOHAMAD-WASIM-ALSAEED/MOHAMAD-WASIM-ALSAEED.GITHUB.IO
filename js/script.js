@@ -331,30 +331,39 @@ function initMotion() {
 		$$('.logo:not(.is-in)').forEach((l) => l.classList.add('is-in'));
 	});
 
-	// Hero parallax on scroll. Offsets are rounded to whole pixels, and near the top
-	// the inline styles are removed entirely, so the text never rests at a sub-pixel
-	// offset or partial opacity (which renders blurry, especially with display scaling).
+	// Hero parallax on scroll, desktop with a mouse only. It reads the real scroll
+	// position on every scroll event (and when scrolling ends), so it can't get stuck
+	// half-faded the way it did on phones and tablets after a fast swipe back to the top.
+	// Offsets are whole pixels, and near the top the inline styles are removed entirely,
+	// so the text never rests at a sub-pixel offset or partial opacity (which looks blurry).
+	const heroEl = $('.hero');
 	const heroCopy = $('.hero_copy');
 	const heroVisual = $('.hero_visual');
-	ScrollTrigger.create({
-		trigger: '.hero',
-		start: 'top top',
-		end: 'bottom top',
-		onUpdate: ({ progress: p }) => {
-			if (p < 0.004) {
-				heroCopy.style.transform = heroCopy.style.opacity = '';
-				heroVisual.style.transform = '';
-				return;
-			}
-			heroCopy.style.transform = `translate3d(0, ${Math.round(-p * 0.14 * heroCopy.offsetHeight)}px, 0)`;
-			heroCopy.style.opacity = (1 - p * 0.85).toFixed(3);
-			heroVisual.style.transform = `translate3d(0, ${Math.round(p * 0.22 * heroVisual.offsetHeight)}px, 0) scale(${(1 - p * 0.08).toFixed(4)})`;
-		},
-		onLeaveBack: () => {
-			heroCopy.style.transform = heroCopy.style.opacity = '';
-			heroVisual.style.transform = '';
-		},
-	});
+	const parallaxOn = matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine)');
+	let heroQueued = false;
+	const resetHero = () => {
+		heroCopy.style.transform = heroCopy.style.opacity = '';
+		heroVisual.style.transform = '';
+	};
+	const updateHero = () => {
+		heroQueued = false;
+		const h = heroEl.offsetHeight || 1;
+		const p = Math.min(Math.max((scrollY - heroEl.offsetTop) / h, 0), 1);
+		if (!parallaxOn.matches || p < 0.004) return resetHero();
+		heroCopy.style.transform = `translate3d(0, ${Math.round(-p * 0.14 * heroCopy.offsetHeight)}px, 0)`;
+		heroCopy.style.opacity = (1 - p * 0.85).toFixed(3);
+		heroVisual.style.transform = `translate3d(0, ${Math.round(p * 0.22 * heroVisual.offsetHeight)}px, 0) scale(${(1 - p * 0.08).toFixed(4)})`;
+	};
+	const queueHero = () => {
+		if (heroQueued) return;
+		heroQueued = true;
+		requestAnimationFrame(updateHero);
+	};
+	addEventListener('scroll', queueHero, { passive: true });
+	addEventListener('scrollend', updateHero);
+	addEventListener('resize', queueHero);
+	parallaxOn.addEventListener('change', updateHero);
+	updateHero();
 
 	// --- Section headings: words rise out of masks; labels decode
 	$$('.section_head').forEach((head) => {

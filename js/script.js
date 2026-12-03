@@ -816,8 +816,8 @@ $('#year').textContent = new Date().getFullYear();
 		{ group: 'Navigate', label: 'Experience', icon: icon('i-brief'), run: go('#experience') },
 		{ group: 'Navigate', label: 'Honors & awards', icon: icon('i-award'), run: go('#awards') },
 		{ group: 'Navigate', label: 'Contact', icon: icon('i-chat'), run: go('#contact') },
-		{ group: 'Actions', label: 'Copy email address', icon: icon('i-copy'), hint: 'WasimAlsaeed@outlook.com', run: () => copyText('WasimAlsaeed@outlook.com') },
-		{ group: 'Actions', label: 'Send an email', icon: icon('i-mail'), run: () => { location.href = 'mailto:WasimAlsaeed@outlook.com'; } },
+		{ group: 'Actions', label: 'Copy email address', icon: icon('i-copy'), hint: 'wasim.alsaeed@outlook.com', run: () => copyText('wasim.alsaeed@outlook.com') },
+		{ group: 'Actions', label: 'Send an email', icon: icon('i-mail'), run: () => { location.href = 'mailto:wasim.alsaeed@outlook.com'; } },
 		{ group: 'Actions', label: 'Download résumé (PDF)', icon: icon('i-download'), run: () => {
 			const a = document.createElement('a');
 			a.href = 'Files/Mohamad-Wasim-Alsaeed-Resume.pdf'; a.download = ''; a.click();

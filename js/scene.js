@@ -107,6 +107,9 @@ export function initScene(canvas, { reduced = false, gentle = false, anchor = nu
 		uTurb: { value: 0.04 },
 		uMouse: { value: new THREE.Vector3(99, 99, 99) },
 		uMouseStrength: { value: 0 },
+		uScroll: { value: 0 },
+		uRipple: { value: new THREE.Vector3(99, 99, 99) },
+		uRippleAge: { value: 10 },
 		uSize: { value: mobile ? 34 : 30 },
 		uPixelRatio: { value: renderer.getPixelRatio() },
 		uOpacity: { value: 1 },
@@ -123,8 +126,8 @@ export function initScene(canvas, { reduced = false, gentle = false, anchor = nu
 			attribute vec3 aP0; attribute vec3 aP1; attribute vec3 aP2;
 			attribute vec3 aP3; attribute vec3 aP4; attribute vec3 aP5;
 			attribute float aRand;
-			uniform float uTime, uMorph, uTurb, uSize, uPixelRatio, uMouseStrength;
-			uniform vec3 uMouse;
+			uniform float uTime, uMorph, uTurb, uSize, uPixelRatio, uMouseStrength, uScroll, uRippleAge;
+			uniform vec3 uMouse, uRipple;
 			varying float vRand;
 			varying float vDepth;
 			varying float vGlow;
@@ -194,11 +197,26 @@ export function initScene(canvas, { reduced = false, gentle = false, anchor = nu
 					snoise(pos * 1.4 + vec3(5.2, 0.0, t)));
 				pos += n * uTurb * (0.6 + aRand * 0.8);
 
+				// Scroll speed: the shape twists around its axis, stretches and frays
+				float sv = uScroll;
+				float tw = sv * 1.5 * pos.y;
+				float cs = cos(tw), sn = sin(tw);
+				pos.xz = mat2(cs, -sn, sn, cs) * pos.xz;
+				pos.y *= 1.0 + abs(sv) * 0.4;
+				pos += n * abs(sv) * 0.22;
+
 				// Pointer repulsion (uMouse is already in this object's local space)
 				vec3 toP = pos - uMouse;
 				float d = length(toP);
 				pos += normalize(toP + 1e-4) * smoothstep(0.75, 0.0, d) * 0.38 * uMouseStrength;
 				vGlow = smoothstep(0.9, 0.0, d) * uMouseStrength;
+
+				// Click / tap ripple: a ring of light expanding from where you pressed
+				vec3 toR = pos - uRipple;
+				float dr = length(toR);
+				float ring = exp(-pow((dr - uRippleAge * 1.6) * 5.0, 2.0)) * smoothstep(2.0, 0.2, uRippleAge);
+				pos += normalize(toR + 1e-4) * ring * 0.28;
+				vGlow = max(vGlow, ring);
 
 				vec4 mv = modelViewMatrix * vec4(pos, 1.0);
 				gl_Position = projectionMatrix * mv;
@@ -339,6 +357,16 @@ export function initScene(canvas, { reduced = false, gentle = false, anchor = nu
 	}, { passive: true });
 	document.addEventListener('pointerleave', () => { pointer.tActive = 0; });
 
+	/* ---------- Ripple (click or tap) and scroll speed ---------- */
+	const ripple = { x: 0, y: 0, start: -10 };
+	window.addEventListener('pointerdown', (e) => {
+		ripple.x = (e.clientX / window.innerWidth) * 2 - 1;
+		ripple.y = (e.clientY / window.innerHeight) * 2 - 1;
+		ripple.start = clock.elapsedTime;
+	}, { passive: true });
+	const rippleWorld = new THREE.Vector3();
+	let lastScrollY = window.scrollY, scrollV = 0, spin = 0;
+
 	/* ---------- Morph state (driven from outside) ---------- */
 	const state = { morph: 0, target: 0 };
 	const mouseWorld = new THREE.Vector3();
@@ -376,18 +404,34 @@ export function initScene(canvas, { reduced = false, gentle = false, anchor = nu
 		pointer.y += (pointer.ty - pointer.y) * 0.06;
 		pointer.active += (pointer.tActive - pointer.active) * 0.05;
 
-		swarm.rotation.y = t * 0.12 + pointer.x * 0.35;
+		// scroll speed (px/s → -1…1), eased so it swells and settles smoothly
+		const sy = window.scrollY;
+		const rawV = reduced ? 0 : (sy - lastScrollY) / Math.max(dt, 1 / 120);
+		lastScrollY = sy;
+		const targetV = THREE.MathUtils.clamp(rawV / 2600, -1, 1) * (gentle ? 0.4 : 1);
+		scrollV += (targetV - scrollV) * Math.min(1, dt * 4);
+		uniforms.uScroll.value = scrollV;
+		spin += scrollV * dt * 2.2;
+
+		swarm.rotation.y = t * 0.12 + pointer.x * 0.35 + spin;
 		swarm.rotation.x = smooth.tilt + pointer.y * 0.2;
 
-		// pointer → swarm-local space, on the z = 0 plane
+		// pointer and ripple → swarm-local space, on the z = 0 plane
 		mouseWorld.set(pointer.x * halfW, -pointer.y * halfH, 0);
 		swarm.updateMatrixWorld();
 		inv.copy(swarm.matrixWorld).invert();
 		uniforms.uMouse.value.copy(mouseWorld).applyMatrix4(inv);
 		uniforms.uMouseStrength.value = pointer.active;
+		rippleWorld.set(ripple.x * halfW, -ripple.y * halfH, 0);
+		uniforms.uRipple.value.copy(rippleWorld).applyMatrix4(inv);
+		uniforms.uRippleAge.value = Math.min(10, clock.elapsedTime - ripple.start);
 
+		// stars rush toward the camera while scrolling fast
+		const rush = Math.abs(scrollV);
+		stars.position.z += (rush * 4 - stars.position.z) * Math.min(1, dt * 5);
+		starMat.size = 0.045 * (1 + rush * 1.2);
 		stars.rotation.y = t * 0.01 + pointer.x * 0.08;
-		stars.rotation.x = pointer.y * 0.05 + window.scrollY * 0.00008;
+		stars.rotation.x = pointer.y * 0.05 + sy * 0.00008;
 		camera.position.x += (pointer.x * 0.35 - camera.position.x) * 0.04;
 		camera.position.y += (-pointer.y * 0.25 - camera.position.y) * 0.04;
 		camera.lookAt(0, 0, 0);

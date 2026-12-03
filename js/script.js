@@ -399,14 +399,36 @@ function initMotion() {
 		},
 	});
 
-	// --- Timeline fill + alternating 3D swing-in
-	const fill = $('.timeline_fill');
+	// --- Timeline: a glowing comet draws the line, dots light up as it passes,
+	//     cards swing in and then lean back in 3D as they travel through the screen
+	const rail = $('.timeline_rail');
+	const dots = $$('.tl_dot');
+	const lightDots = (p) => {
+		const top = rail.getBoundingClientRect().top;
+		const h = rail.offsetHeight || 1;
+		dots.forEach((d) => {
+			const r = d.getBoundingClientRect();
+			d.classList.toggle('is-lit', (r.top + r.height / 2 - top) / h <= p + 0.005);
+		});
+	};
 	ScrollTrigger.create({
 		trigger: '.timeline',
 		start: 'top 70%',
 		end: 'bottom 60%',
-		scrub: true,
-		onUpdate: (self) => fill.style.setProperty('--fill', self.progress.toFixed(3)),
+		onUpdate: (self) => {
+			rail.style.setProperty('--fill', self.progress.toFixed(4));
+			lightDots(self.progress);
+		},
+		onRefresh: (self) => lightDots(self.progress),
+	});
+	$$('.tl_card').forEach((card) => {
+		const setLean = gsap.quickSetter(card, 'rotateX', 'deg');
+		ScrollTrigger.create({
+			trigger: card,
+			start: 'top bottom',
+			end: 'bottom top',
+			onUpdate: (self) => setLean(((0.5 - self.progress) * 22)),
+		});
 	});
 	$$('.tl_item').forEach((item, i) => {
 		gsap.from($('.tl_card', item), {
@@ -415,7 +437,7 @@ function initMotion() {
 			scrollTrigger: { trigger: item, start: 'top 85%', once: true },
 		});
 		gsap.from($('.tl_dot', item), {
-			scale: 0, duration: 0.8, ease: 'back.out(3)',
+			scale: 0, duration: 0.8, ease: 'back.out(3)', clearProps: 'all',
 			scrollTrigger: { trigger: item, start: 'top 75%', once: true },
 		});
 	});
@@ -424,6 +446,10 @@ function initMotion() {
 	gsap.from('.award_icon', {
 		rotateY: 180, scale: 0.4, duration: 1.4, ease: 'expo.out', stagger: 0.12,
 		scrollTrigger: { trigger: '.awards_grid', start: 'top 80%', once: true },
+	});
+	ScrollTrigger.create({
+		trigger: '.awards_grid', start: 'top 75%', once: true,
+		onEnter: () => $$('.award_card').forEach((c, i) => setTimeout(() => c.classList.add('is-shining'), 600 + i * 220)),
 	});
 
 	// --- Marquee skews with scroll velocity
@@ -440,8 +466,9 @@ function showAllStatic() {
 	$('.intro')?.remove();
 	$$('.logo').forEach((l) => l.classList.add('is-in'));
 	$$('[data-reveal], [data-hero], [data-hero-visual], [data-split]').forEach((el) => { el.style.opacity = 1; });
-	const fill = $('.timeline_fill');
-	if (fill) fill.style.setProperty('--fill', 1);
+	const rail = $('.timeline_rail');
+	if (rail) rail.style.setProperty('--fill', 1);
+	$$('.tl_dot').forEach((d) => d.classList.add('is-lit'));
 }
 
 /* Gentle motion for visitors whose system asks for reduced motion:
@@ -466,12 +493,20 @@ function initGentleMotion() {
 			{ opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: 0.08, clearProps: 'transform' }),
 	});
 
-	const fill = $('.timeline_fill');
-	if (fill) ScrollTrigger.create({
+	const rail = $('.timeline_rail');
+	const dots = $$('.tl_dot');
+	if (rail) ScrollTrigger.create({
 		trigger: '.timeline',
 		start: 'top 70%',
 		end: 'bottom 60%',
-		onUpdate: (self) => fill.style.setProperty('--fill', self.progress.toFixed(3)),
+		onUpdate: (self) => {
+			rail.style.setProperty('--fill', self.progress.toFixed(4));
+			const top = rail.getBoundingClientRect().top, h = rail.offsetHeight || 1;
+			dots.forEach((d) => {
+				const r = d.getBoundingClientRect();
+				d.classList.toggle('is-lit', (r.top + r.height / 2 - top) / h <= self.progress + 0.005);
+			});
+		},
 	});
 }
 
@@ -587,7 +622,7 @@ inView($$('[data-count]'), (el) => {
    ========================================================================= */
 if (finePointer && !reduced) {
 	$$('[data-tilt]').forEach((el) => {
-		const max = el.classList.contains('portrait') ? 14 : 6;
+		const max = el.classList.contains('award_card') ? 11 : 6;
 		el.addEventListener('pointermove', (e) => {
 			const r = el.getBoundingClientRect();
 			const px = (e.clientX - r.left) / r.width;
@@ -641,6 +676,63 @@ if (finePointer && !reduced) {
 	document.addEventListener('pointerleave', () => { cursor.style.opacity = 0; });
 	document.addEventListener('pointerenter', () => { cursor.style.opacity = 1; });
 }
+
+/* 3D portrait: the photo and chips tilt toward the mouse, or with the device's own tilt
+   on phones and tablets; with no input they sway gently. Runs only while the hero is visible. */
+(function heroDepth() {
+	const stage = $('.hero_stage');
+	const portrait = $('.portrait');
+	if (!stage || reduced) return;
+	const MAX_X = 12, MAX_Y = 16; // degrees
+	let tx = 0, ty = 0, x = 0, y = 0, lastInput = -1e4, visible = false;
+	let baseB = null, baseG = null;
+	const clamp = (v) => Math.max(-1, Math.min(1, v));
+
+	if (finePointer) {
+		$('.hero').addEventListener('pointermove', (e) => {
+			const r = stage.getBoundingClientRect();
+			tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 0.9));
+			ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 0.9));
+			lastInput = performance.now();
+		}, { passive: true });
+		$('.hero').addEventListener('pointerleave', () => { tx = ty = 0; });
+	}
+	window.addEventListener('deviceorientation', (e) => {
+		if (e.beta == null || e.gamma == null) return;
+		// map the device's tilt to the screen's left/right and up/down, whatever the orientation
+		const angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+		let lr = e.gamma, fb = e.beta;
+		if (angle === 90) { lr = e.beta; fb = -e.gamma; }
+		else if (angle === -90 || angle === 270) { lr = -e.beta; fb = e.gamma; }
+		if (baseB === null) { baseB = fb; baseG = lr; }
+		// the resting position slowly re-centres, so however the device is held it starts level
+		baseB += (fb - baseB) * 0.02;
+		baseG += (lr - baseG) * 0.02;
+		tx = clamp((lr - baseG) / 20);
+		ty = clamp((fb - baseB) / 20);
+		lastInput = performance.now();
+	}, { passive: true });
+
+	function loop(now) {
+		if (!visible) return;
+		const idle = now - lastInput > 2500;
+		const gx = idle ? Math.sin(now / 2600) * 0.45 : tx;
+		const gy = idle ? Math.cos(now / 3400) * 0.35 : ty;
+		x += (gx - x) * 0.07;
+		y += (gy - y) * 0.07;
+		stage.style.setProperty('--ry', (x * MAX_Y).toFixed(2) + 'deg');
+		stage.style.setProperty('--rx', (-y * MAX_X).toFixed(2) + 'deg');
+		portrait.style.setProperty('--gx', (50 + x * 45).toFixed(1) + '%');
+		portrait.style.setProperty('--gy', (50 + y * 45).toFixed(1) + '%');
+		portrait.style.setProperty('--go', Math.min(1, Math.hypot(x, y) * 1.6).toFixed(2));
+		requestAnimationFrame(loop);
+	}
+	new IntersectionObserver(([e]) => {
+		const was = visible;
+		visible = e.isIntersecting;
+		if (visible && !was) requestAnimationFrame(loop);
+	}).observe(stage);
+})();
 
 // Spotlight works for any pointer (cheap)
 $$('[data-spotlight]').forEach((el) => {
@@ -726,7 +818,7 @@ $('#year').textContent = new Date().getFullYear();
 		{ group: 'Navigate', label: 'Contact', icon: icon('i-chat'), run: go('#contact') },
 		{ group: 'Actions', label: 'Copy email address', icon: icon('i-copy'), hint: 'WasimAlsaeed@outlook.com', run: () => copyText('WasimAlsaeed@outlook.com') },
 		{ group: 'Actions', label: 'Send an email', icon: icon('i-mail'), run: () => { location.href = 'mailto:WasimAlsaeed@outlook.com'; } },
-		{ group: 'Actions', label: 'Download CV', icon: icon('i-download'), run: () => {
+		{ group: 'Actions', label: 'Download résumé (PDF)', icon: icon('i-download'), run: () => {
 			const a = document.createElement('a');
 			a.href = 'Files/Mohamad-Wasim-Alsaeed-Resume.pdf'; a.download = ''; a.click();
 		} },

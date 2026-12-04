@@ -111,16 +111,28 @@ $('.to_top').addEventListener('click', () => scrollToTarget('#home'));
    ========================================================================= */
 const header = $('#site_header');
 const progress = $('.scroll_progress span');
+// Only wide screens hide the header: on phones and tablets it stays put (the dock is there too),
+// because sliding a frosted-glass bar during touch scrolling left it half-drawn on Android.
+const hideHeader = matchMedia('(min-width: 1001px)');
 let lastY = window.scrollY;
+let travel = 0; // distance scrolled in the current direction
 function onScroll() {
 	const y = window.scrollY;
 	const max = document.documentElement.scrollHeight - innerHeight;
 	progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-	const paletteOpen = $('#palette').open;
-	header.classList.toggle('is-hidden', y > 300 && y > lastY + 2 && !paletteOpen);
-	if (y < lastY - 2 || y < 300) header.classList.remove('is-hidden');
+	const dy = y - lastY;
 	lastY = y;
+	if (!hideHeader.matches || y < 300 || $('#palette').open) {
+		header.classList.remove('is-hidden');
+		travel = 0;
+		return;
+	}
+	// a tiny jitter in the opposite direction no longer flips the header back and forth
+	travel = (dy > 0) === (travel > 0) ? travel + dy : dy;
+	if (travel > 40) header.classList.add('is-hidden');
+	else if (travel < -16) header.classList.remove('is-hidden');
 }
+hideHeader.addEventListener('change', onScroll);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

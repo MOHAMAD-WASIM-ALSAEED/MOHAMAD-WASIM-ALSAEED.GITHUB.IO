@@ -322,11 +322,22 @@ kbd {
 @media (max-width: 1000px) {
 	.nav_links, .kbd_btn span, .kbd_btn kbd { display: none; }
 	.kbd_btn { padding: 0; width: 40px; border-color: transparent; }
-	.site_header { top: 10px; }
+	/* pinned by its edges instead of translate(-50%), which can land on a half pixel and blur */
+	.site_header {
+		top: 10px;
+		left: 16px; right: 16px; /* fallback for browsers without round() */
+		left: round(var(--gutter), 1px); right: round(var(--gutter), 1px);
+		width: auto;
+		transform: none;
+		transition: background-color .4s;
+	}
 	.dock {
 		position: fixed;
 		bottom: calc(14px + env(safe-area-inset-bottom));
-		left: 50%;
+		left: 0;
+		right: 0;
+		width: max-content;
+		margin-inline: auto;
 		z-index: 100;
 		display: flex;
 		gap: 2px;
@@ -337,7 +348,6 @@ kbd {
 		backdrop-filter: blur(18px) saturate(160%);
 		-webkit-backdrop-filter: blur(18px) saturate(160%);
 		box-shadow: var(--shadow);
-		transform: translateX(-50%);
 	}
 	.dock a, .dock button {
 		display: grid;
@@ -453,6 +463,12 @@ kbd {
 	font-size: clamp(15px, 1.5vw, 17px);
 }
 .hero_ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+@media (max-width: 520px) {
+	/* phones: the two buttons share one row at equal width */
+	.hero_ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.hero_ctas .btn { justify-content: center; gap: 8px; padding: 0 12px; font-size: 14.5px; }
+}
+@media (max-width: 359px) { .hero_ctas { grid-template-columns: 1fr; } }
 
 .trust {
 	display: flex;
@@ -749,6 +765,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 .cv_icon {
 	display: grid;
 	place-items: center;
+	flex: none;
 	width: 48px; height: 48px;
 	border-radius: 50%;
 	background: color-mix(in oklab, var(--on-accent) 18%, transparent);
@@ -759,7 +776,8 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 @media (max-width: 900px) {
 	.bento { grid-template-columns: repeat(2, 1fr); }
 	.bento_bio, .bento_loc, .bento_edu { grid-column: span 2; grid-row: auto; }
-	.bento_cv { grid-column: span 2; flex-direction: row; align-items: center; }
+	/* "Currently at" pairs with the last stat, so every row of the grid is full */
+	.bento_cv { grid-column: span 1; }
 }
 @media (max-width: 480px) {
 	.stat { min-height: 150px; }
@@ -1163,7 +1181,24 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 }
 .contact_card:hover .card_arrow { transform: translate(3px, -3px); color: var(--accent); }
 
-@media (max-width: 760px) { .contact_grid { grid-template-columns: 1fr; } .contact_card { min-height: 0; } }
+@media (max-width: 760px) {
+	/* phones: compact rows — icon on the left, label and title beside it, arrow on the right */
+	.contact_grid { grid-template-columns: 1fr; gap: 12px; }
+	.contact_card {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-areas: "icon label" "icon title";
+		align-items: center;
+		column-gap: 16px;
+		row-gap: 2px;
+		min-height: 0;
+		padding: 18px 56px 18px 18px;
+	}
+	.contact_card .card_icon { grid-area: icon; margin: 0; }
+	.contact_card .mono_label { grid-area: label; align-self: end; }
+	.contact_card strong { grid-area: title; align-self: start; font-size: 17px; }
+	.contact_card .card_arrow { top: 50%; right: 20px; translate: 0 -50%; }
+}
 @media (max-width: 480px) {
 	.contact_grid { grid-template-columns: 1fr; }
 	.contact_card { min-height: 0; }

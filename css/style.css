@@ -1479,7 +1479,18 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 	rotate: y calc(var(--lean) * 1deg);
 	transition: border-color .3s;
 }
-#work.is-h .work_featured { flex-basis: min(900px, 62vw); }
+#work.is-h .work_featured { flex-basis: min(980px, 66vw); gap: 12px; }
+/* the featured card lists four systems in a 2×2 grid: keep it compact so it fits shorter screens */
+#work.is-h .work_systems { gap: 10px; margin-top: 2px; }
+#work.is-h .work_systems li { gap: 4px; padding: 12px 16px; }
+#work.is-h .work_systems strong { font-size: 16px; }
+#work.is-h .work_systems span { font-size: 13.5px; line-height: 1.45; }
+@media (max-height: 820px) {
+	#work.is-h { padding-block: 84px 32px; }
+	#work.is-h .work_card { padding: 22px; }
+	#work.is-h .work_progress { margin-top: 20px; }
+}
+@media (max-height: 760px) { section#work.is-h .work_progress { display: none; } }
 #work.is-h .work_progress {
 	display: flex;
 	align-items: center;

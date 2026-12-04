@@ -1167,7 +1167,7 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 }
 .contact_grid {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(2, 1fr);
 	gap: 16px;
 }
 .contact_card { display: flex; flex-direction: column; gap: 6px; min-height: 190px; }

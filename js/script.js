@@ -836,7 +836,6 @@ $('#year').textContent = new Date().getFullYear();
 		} },
 		{ group: 'Actions', label: 'Toggle light / dark theme', icon: icon('i-sun'), run: () => toggleTheme($('.theme_toggle')) },
 		{ group: 'Links', label: 'LinkedIn', icon: jam('linkedin'), run: open('https://www.linkedin.com/in/wasimalsaeed') },
-		{ group: 'Links', label: 'GitHub', icon: jam('github'), run: open('https://github.com/MOHAMAD-WASIM-ALSAEED') },
 		{ group: 'Links', label: 'UpWork', icon: icon('i-brief'), run: open('https://www.upwork.com/freelancers/mohamadwasimalsaeed') },
 		...accents,
 	];

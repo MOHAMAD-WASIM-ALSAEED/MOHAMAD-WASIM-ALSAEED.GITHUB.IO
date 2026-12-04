@@ -396,7 +396,7 @@ function initMotion() {
 			gsap.fromTo(els,
 				{ opacity: 0, y: 90, z: -120, rotateX: -32, transformPerspective: 1100, transformOrigin: '50% 0%' },
 				{ opacity: 1, y: 0, z: 0, rotateX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.09, clearProps: 'transform' });
-			els.forEach((el, i) => $$('.work_top .mono_label, .award_top .mono_label, .tl_top .mono_label', el)
+			els.forEach((el, i) => $$('.work_top .mono_label, .award_top .mono_label, .tl_when .tl_date', el)
 				.forEach((l) => setTimeout(() => scramble(l, 600), 200 + i * 90)));
 		},
 	});
@@ -407,7 +407,7 @@ function initMotion() {
 			gsap.fromTo(els,
 				{ y: 48, opacity: 0, filter: 'blur(8px)' },
 				{ y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', stagger: 0.09, clearProps: 'filter,transform' });
-			els.forEach((el) => $$('.tl_top .mono_label', el).forEach((l) => setTimeout(() => scramble(l, 600), 250)));
+			els.forEach((el) => $$('.tl_when .tl_date', el).forEach((l) => setTimeout(() => scramble(l, 600), 250)));
 		},
 	});
 

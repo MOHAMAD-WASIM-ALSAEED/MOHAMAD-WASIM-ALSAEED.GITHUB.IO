@@ -319,6 +319,14 @@ kbd {
 /* Mobile dock */
 .dock { display: none; }
 
+/* small laptops: search shrinks to its icon so all seven nav links fit */
+@media (max-width: 1180px) {
+	.kbd_btn span, .kbd_btn kbd { display: none; }
+	.kbd_btn { padding: 0; width: 40px; border-color: transparent; }
+	.nav_links { gap: 2px; }
+	.nav_links a { padding: 7px 10px; font-size: 13.5px; }
+}
+
 @media (max-width: 1000px) {
 	.nav_links, .kbd_btn span, .kbd_btn kbd { display: none; }
 	.kbd_btn { padding: 0; width: 40px; border-color: transparent; }
@@ -953,6 +961,31 @@ span.card_icon { display: grid; place-items: center; font-size: 22px; padding: 0
 .award_card .work_org { color: var(--muted); }
 
 @media (max-width: 900px) { .awards_grid { grid-template-columns: 1fr; } }
+
+/* =========================================================================
+   EXHIBITIONS
+   ========================================================================= */
+.events_grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+	perspective: 1200px;
+}
+.event_card { min-height: 0; }
+.event_card .work_top .mono_label { margin-left: auto; }
+.event_years { display: flex; flex-wrap: wrap; gap: 8px; }
+.event_years li {
+	padding: 5px 12px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: .04em;
+}
+@media (max-width: 760px) { .events_grid { grid-template-columns: 1fr; } }
 
 /* Gold edge + light sheen. With a mouse both follow the pointer (--gx/--gy/--go from the tilt
    code); on touch screens the edge glow circles the card and the sheen sweeps every few seconds. */
